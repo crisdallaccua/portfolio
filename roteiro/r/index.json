@@ -1,0 +1,37 @@
+{
+  "sobre": "Lista dos roteiros para o painel. A cada roteiro novo criado em roteiro/r/<id>.json, acrescente uma linha aqui com o id e a data de criação. Se esquecer, o painel encontra o arquivo mesmo assim pela lista do GitHub.",
+  "roteiros": [
+    {
+      "id": "exemplo-teste-7f3a2c91",
+      "criado": "2026-11-29T22:10:50Z"
+    },
+    {
+      "id": "optoculos-f6644421c8f33ede",
+      "criado": "2026-11-29T00:51:42Z"
+    },
+    {
+      "id": "epoca-34e81f7e70fceca3",
+      "criado": "2026-11-23T23:19:07Z"
+    },
+    {
+      "id": "epoca-4784bf229072893c",
+      "criado": "2026-11-23T18:01:36Z"
+    },
+    {
+      "id": "coperalcool-3c2be392a370d566",
+      "criado": "2026-11-21T01:25:01Z"
+    },
+    {
+      "id": "coperalcool-2cb416669b50b833",
+      "criado": "2026-11-21T01:11:45Z"
+    },
+    {
+      "id": "coperalcool-49b524aae6b34ae3",
+      "criado": "2026-11-21T01:11:09Z"
+    },
+    {
+      "id": "dobro-d34e50a9783bf8e9",
+      "criado": "2026-11-20T23:03:04Z"
+    }
+  ]
+}
