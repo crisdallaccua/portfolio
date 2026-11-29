@@ -99,6 +99,37 @@ select.sel{height:36px;padding:0 10px;border:1px solid var(--linha);border-radiu
 .pilula{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:400;white-space:nowrap;line-height:1.6}
 .p-exemplo{background:#ece4da;color:var(--suave);border:1px dashed var(--nude)}
 .p-site{background:#efe3d4;color:#7a5a3e}
+/* ROTEIROS */
+.rt-st{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:400;white-space:nowrap;line-height:1.6}
+.rt-aguardando{background:var(--amarelo-bg);color:var(--amarelo)}
+.rt-revisao{background:var(--vermelho-bg);color:var(--vermelho)}
+.rt-parcial{background:#e3eaf2;color:#3f5d7a}
+.rt-aprovado{background:var(--verde-bg);color:var(--verde)}
+.rt-tabela td{vertical-align:middle}
+.rt-tabela .rt-marca{font-weight:400}
+.rt-tabela .rt-acoes{white-space:nowrap;text-align:right}
+.rt-tabela .rt-acoes .btn{height:30px;padding:0 10px;font-size:12px}
+.rt-tabela tr.rt-novo td:first-child{box-shadow:inset 3px 0 0 var(--caramelo)}
+.rt-pend{color:var(--vermelho);font-weight:400}
+.rt-det h4{margin:18px 0 8px;font-size:14px;font-weight:400}
+.rt-det h4:first-child{margin-top:0}
+.rt-bloco{border:1px solid var(--linha);border-radius:10px;padding:12px 14px;margin-bottom:10px;background:#fffdfa}
+.rt-bloco-cab{display:flex;flex-wrap:wrap;align-items:center;gap:8px;justify-content:space-between}
+.rt-coment{display:grid;gap:4px;padding:10px 0;border-top:1px solid #f0e9e0}
+.rt-coment:first-of-type{border-top:0}
+.rt-coment small{color:var(--suave);font-size:11px}
+.rt-coment p{margin:0;white-space:pre-wrap}
+.rt-coment.feito p{opacity:.55;text-decoration:line-through}
+.rt-coment .btn{justify-self:start;height:28px;padding:0 10px;font-size:12px}
+.rt-aberturas{margin:0;padding-left:18px;font-size:13px;color:var(--suave)}
+@media (max-width:700px){
+  .rt-tabela thead{display:none}
+  .rt-tabela,.rt-tabela tbody,.rt-tabela tr,.rt-tabela td{display:block;width:100%}
+  .rt-tabela tr{padding:12px 14px;border-bottom:1px solid var(--linha)}
+  .rt-tabela td{padding:3px 0;border:0}
+  .rt-tabela td[data-rot]::before{content:attr(data-rot);display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--suave)}
+  .rt-tabela .rt-acoes{text-align:left;padding-top:8px}
+}
 /* LEADS DO PORTFÓLIO */
 .leads-topo{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 0 12px}
 .leads-topo h3{margin:0;font-size:15px;font-weight:400;color:var(--texto)}
@@ -420,6 +451,7 @@ dialog.tela-cheia iframe{display:block;width:100%;height:70vh;border:0}
     <h2>minha rotina</h2>
     <a href="#calendario" data-aba="calendario"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Calendário</a>
     <a href="#campanhas" data-aba="campanhas"><svg class="ic" viewBox="0 0 24 24"><path d="M4 10v4a1 1 0 0 0 1 1h2l5 4V5L7 9H5a1 1 0 0 0-1 1z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg>Campanhas</a>
+    <a href="#roteiros" data-aba="roteiros"><svg class="ic" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 12h6M10 16h6"/></svg>Roteiros</a>
     <a href="#checklist" data-aba="checklist"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 12l3 3 5-6"/></svg>Checklist</a>
   </nav>
   <div class="menu-pe">
@@ -442,6 +474,7 @@ dialog.tela-cheia iframe{display:block;width:100%;height:70vh;border:0}
   <section id="aba-prospeccao" data-aba="prospeccao" hidden></section>
   <section id="aba-calendario" data-aba="calendario" hidden></section>
   <section id="aba-campanhas" data-aba="campanhas" hidden></section>
+  <section id="aba-roteiros" data-aba="roteiros" hidden></section>
   <section id="aba-checklist" data-aba="checklist" hidden></section>
 </main>
 
@@ -541,11 +574,13 @@ const CAMPOS = {
   marcados: ["chave"],
   visitas: ["data", "pagina", "origem"],
   email_envios: ["email", "assunto", "status", "erro", "resend_id"],
-  email_optout: ["email"]
+  email_optout: ["email"],
+  roteiro_respostas: ["roteiro", "decisao", "cenas"],
+  roteiro_visitas: ["roteiro"]
 };
-const NOME_TABELA = { videos: "vídeos", marcas: "marcas", calendario: "calendário", campanhas: "campanhas", marcados: "marcados (checklist)", visitas: "visitas", email_envios: "registro de envios (disparo.sql)", email_optout: "descadastro (disparo.sql)" };
-const dados = { videos: [], marcas: [], calendario: [], campanhas: [], marcados: new Map(), visitas: [], email_envios: [], email_optout: [] };
-const funciona = { videos: true, marcas: true, calendario: true, campanhas: true, marcados: true, visitas: true, email_envios: true, email_optout: true };
+const NOME_TABELA = { videos: "vídeos", marcas: "marcas", calendario: "calendário", campanhas: "campanhas", marcados: "marcados (checklist)", visitas: "visitas", email_envios: "registro de envios (disparo.sql)", email_optout: "descadastro (disparo.sql)", roteiro_respostas: "respostas dos roteiros", roteiro_visitas: "aberturas dos roteiros (roteiro.sql)" };
+const dados = { videos: [], marcas: [], calendario: [], campanhas: [], marcados: new Map(), visitas: [], email_envios: [], email_optout: [], roteiro_respostas: [], roteiro_visitas: [] };
+const funciona = { videos: true, marcas: true, calendario: true, campanhas: true, marcados: true, visitas: true, email_envios: true, email_optout: true, roteiro_respostas: true, roteiro_visitas: true };
 const avisos = new Map();
 
 function avisa(chave, texto) { avisos.set(chave, texto); mostraAvisos(); }
@@ -595,7 +630,7 @@ async function carrega(tabela, ajusta) {
 
 async function carregaTudo() {
   const desde = new Date(); desde.setHours(0, 0, 0, 0); desde.setDate(desde.getDate() - 13);
-  const [v, m, c, k, mk, vi, ev, oo] = await Promise.all([
+  const [v, m, c, k, mk, vi, ev, oo, rr, rv] = await Promise.all([
     carrega("videos", q => q.order("ordem", { ascending: true })),
     carrega("marcas", q => q.order("criado_em", { ascending: false })),
     carrega("calendario", q => q.order("data", { ascending: true })),
@@ -603,9 +638,11 @@ async function carregaTudo() {
     carrega("marcados"),
     carrega("visitas", q => q.gte("data", desde.toISOString()).order("data", { ascending: true }).limit(10000)),
     carrega("email_envios", q => q.order("criado_em", { ascending: false }).limit(5000)),
-    carrega("email_optout")
+    carrega("email_optout"),
+    carrega("roteiro_respostas", q => q.order("criado_em", { ascending: true }).limit(5000)),
+    carrega("roteiro_visitas", q => q.order("criado_em", { ascending: true }).limit(10000))
   ]);
-  dados.email_envios = ev; dados.email_optout = oo;
+  dados.email_envios = ev; dados.email_optout = oo; dados.roteiro_respostas = rr; dados.roteiro_visitas = rv;
   dados.videos = v; dados.marcas = m; dados.calendario = c; dados.campanhas = k; dados.visitas = vi;
   dados.marcados = new Map(mk.filter(r => r.marcado !== false).map(r => [r.chave, true]));
 }
@@ -633,6 +670,8 @@ async function recarrega(tabela) {
   if (tabela === "campanhas") dados.campanhas = await carrega("campanhas", q => q.order("criado_em", { ascending: false }));
   if (tabela === "email_envios") dados.email_envios = await carrega("email_envios", q => q.order("criado_em", { ascending: false }).limit(5000));
   if (tabela === "email_optout") dados.email_optout = await carrega("email_optout");
+  if (tabela === "roteiro_respostas") dados.roteiro_respostas = await carrega("roteiro_respostas", q => q.order("criado_em", { ascending: true }).limit(5000));
+  if (tabela === "roteiro_visitas") dados.roteiro_visitas = await carrega("roteiro_visitas", q => q.order("criado_em", { ascending: true }).limit(10000));
   desenhaAba(abaAtual);
 }
 
@@ -704,7 +743,7 @@ const pilulaExemplo = (r) => r && r.exemplo ? ' <span class="pilula p-exemplo">e
 /* =====================================================================
    5. NAVEGAÇÃO ENTRE AS ABAS
    ===================================================================== */
-const ABAS = { portfolio: "Portfólio", marcas: "Marcas", prospeccao: "Prospecção", calendario: "Calendário", campanhas: "Campanhas", checklist: "Checklist do portfólio" };
+const ABAS = { portfolio: "Portfólio", marcas: "Marcas", prospeccao: "Prospecção", calendario: "Calendário", campanhas: "Campanhas", roteiros: "Roteiros", checklist: "Checklist do portfólio" };
 let abaAtual = "portfolio";
 
 function vaiPara(aba) {
@@ -716,6 +755,7 @@ function vaiPara(aba) {
   $$("main section[data-aba]").forEach(s => (s.hidden = s.dataset.aba !== aba));
   fechaMenu();
   desenhaAba(aba);
+  if (typeof novidadesRoteirosNoMenu === "function") novidadesRoteirosNoMenu();
 }
 let carregado = false;
 function desenhaAba(aba) {
@@ -744,6 +784,8 @@ async function iniciaPainel() {
   desenhaAba(abaAtual);
   marcaNovosNoMenu();
   ligaVigiaLeads();
+  novidadesRoteirosNoMenu();
+  setInterval(buscaRoteiros, 30000);
 }
 
 /* =====================================================================
@@ -2047,6 +2089,198 @@ function desenhaFila() {
     f.feitos++; f.pos++;
     await Promise.all([recarrega("email_envios"), recarrega("marcas")]);
   };
+}
+
+/* =====================================================================
+   9c. ABA ROTEIROS
+   Lista sozinha os links de roteiro/r/<id>.json: lê o índice roteiro/r/index.json
+   e, para não perder nenhum, também a pasta pelo GitHub. As respostas vêm de
+   roteiro_respostas e as aberturas de roteiro_visitas.
+   ===================================================================== */
+const SITE_ROTEIRO = "https://crisdallaccua.com/roteiro/?id=";
+const GITHUB_PASTA = "https://api.github.com/repos/crisdallaccua/portfolio/contents/roteiro/r";
+const catalogo = { estado: "nada", itens: [], aviso: "" };
+const estadoRt = { filtro: "todos" };
+const rtVistoAte = () => { try { return localStorage.getItem("roteiros-vistos-ate") || ""; } catch (e) { return ""; } };
+const rtGravaVisto = (t) => { try { localStorage.setItem("roteiros-vistos-ate", t); } catch (e) {} };
+const quandoCurto = (iso) => { const d = new Date(iso); if (isNaN(d)) return ""; return d.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" }) + " às " + d.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }); };
+
+async function carregaCatalogo() {
+  catalogo.estado = "carregando";
+  const porId = new Map(); const avisos = [];
+  try {
+    const r = await fetch("../roteiro/r/index.json?x=" + Date.now(), { cache: "no-store" });
+    if (r.ok) { const j = await r.json(); (j.roteiros || []).forEach(x => x && x.id && porId.set(x.id, { id: x.id, criado: x.criado || "" })); }
+  } catch (e) { avisos.push("índice"); }
+  try {
+    const r = await fetch(GITHUB_PASTA, { cache: "no-store" });
+    if (r.ok) (await r.json()).forEach(a => { const m = /^(.+)\.json$/.exec(a.name || ""); if (m && m[1] !== "index" && !porId.has(m[1])) porId.set(m[1], { id: m[1], criado: "" }); });
+  } catch (e) { avisos.push("GitHub"); }
+  /* roteiros que só aparecem no banco (por segurança) */
+  [...dados.roteiro_respostas, ...dados.roteiro_visitas].forEach(x => { if (x.roteiro && !porId.has(x.roteiro)) porId.set(x.roteiro, { id: x.roteiro, criado: "" }); });
+  const itens = await Promise.all([...porId.values()].map(async (it) => {
+    try {
+      const r = await fetch("../roteiro/r/" + encodeURIComponent(it.id) + ".json", { cache: "no-store" });
+      if (!r.ok) throw 0;
+      const j = await r.json();
+      return { ...it, existe: true, marca: j.marca || "", campanha: j.campanha || "", titulo: j.titulo || "", partes: Array.isArray(j.roteiros) ? j.roteiros.map(x => x.titulo || "") : [j.titulo || ""] };
+    } catch (e) { const resp = dados.roteiro_respostas.find(x => x.roteiro === it.id); return { ...it, existe: false, marca: resp ? resp.marca || it.id : it.id, campanha: "", titulo: "", partes: [""] }; }
+  }));
+  /* data de criação de quem não está no índice: primeira data no GitHub */
+  await Promise.all(itens.filter(i => !i.criado && i.existe).slice(0, 15).map(async (i) => {
+    try { const r = await fetch("https://api.github.com/repos/crisdallaccua/portfolio/commits?per_page=100&path=roteiro/r/" + encodeURIComponent(i.id) + ".json"); if (r.ok) { const c = await r.json(); if (c.length) i.criado = c[c.length - 1].commit.committer.date; } } catch (e) {}
+  }));
+  catalogo.itens = itens;
+  catalogo.aviso = avisos.length === 2 ? "Não consegui ler a lista de roteiros agora. Confira a internet." : "";
+  catalogo.estado = "pronto";
+}
+
+function numeroDoRoteiro(resp, total) {
+  if (total <= 1) return 1;
+  const m = /Roteiro (\d+):/.exec(resp.titulo || "");
+  return m ? Number(m[1]) : 1;
+}
+function itensDaResposta(r) {
+  const res = Array.isArray(r.resolvidos) ? r.resolvidos : [];
+  const lista = (Array.isArray(r.cenas) ? r.cenas : []).filter(c => c && String(c.comentario || "").trim()).map(c => ({ chave: "cena:" + c.cena, rotulo: "Cena " + c.cena, texto: c.comentario }));
+  if (String(r.geral || "").trim()) lista.push({ chave: "geral", rotulo: "Comentário geral", texto: r.geral, elogio: r.decisao === "aprovado" });
+  return lista.map(x => ({ ...x, resolvido: res.includes(x.chave) }));
+}
+function situacaoDoLink(it) {
+  const total = Math.max(1, it.partes.length);
+  const resps = dados.roteiro_respostas.filter(r => r.roteiro === it.id);
+  const decs = {};
+  resps.forEach(r => { decs[numeroDoRoteiro(r, total)] = r.decisao; });
+  const aprovados = Object.values(decs).filter(d => d === "aprovado").length;
+  const revisao = Object.values(decs).some(d => d === "ajuste");
+  let st, cls;
+  if (!resps.length) { st = "Aguardando"; cls = "rt-aguardando"; }
+  else if (revisao) { st = "Em revisão"; cls = "rt-revisao"; }
+  else if (aprovados >= total) { st = "Aprovado"; cls = "rt-aprovado"; }
+  else { st = `${aprovados} de ${total} aprovados`; cls = "rt-parcial"; }
+  const pend = resps.reduce((n, r) => n + itensDaResposta(r).filter(x => !x.resolvido && !x.elogio).length, 0);
+  const vis = dados.roteiro_visitas.filter(v => v.roteiro === it.id);
+  const ate = rtVistoAte();
+  const novo = [...resps, ...vis].some(x => x.criado_em && (!ate || x.criado_em > ate));
+  const ultimo = [it.criado, ...resps.map(r => r.criado_em)].filter(Boolean).sort().pop() || "";
+  return { total, resps, decs, aprovados, st, cls, pend, vis, novo, ultimo };
+}
+function novidadesRoteiros() {
+  const ate = rtVistoAte();
+  return [...dados.roteiro_respostas, ...dados.roteiro_visitas].filter(x => x.criado_em && (!ate || x.criado_em > ate)).length;
+}
+function novidadesRoteirosNoMenu() {
+  const n = novidadesRoteiros();
+  const a = document.querySelector('.menu nav a[data-aba="roteiros"]'); if (!a) return;
+  let b = a.querySelector(".conta-novo");
+  if (!n || abaAtual === "roteiros") { if (b) b.remove(); return; }
+  if (!b) { b = document.createElement("span"); b.className = "conta-novo"; a.appendChild(b); }
+  b.textContent = n; b.title = n === 1 ? "1 novidade nos roteiros" : n + " novidades nos roteiros";
+}
+async function buscaRoteiros() {
+  if (document.hidden || !funciona.roteiro_respostas) return;
+  const antes = dados.roteiro_respostas.length + dados.roteiro_visitas.length;
+  const [rr, rv] = await Promise.all([
+    carrega("roteiro_respostas", q => q.order("criado_em", { ascending: true }).limit(5000)),
+    carrega("roteiro_visitas", q => q.order("criado_em", { ascending: true }).limit(10000))
+  ]);
+  dados.roteiro_respostas = rr; dados.roteiro_visitas = rv;
+  if (rr.length + rv.length !== antes) {
+    if (abaAtual === "roteiros" && !janela.open) desenhaAba("roteiros");
+    novidadesRoteirosNoMenu();
+  }
+}
+
+DESENHA.roteiros = function (caixa) {
+  if (catalogo.estado === "nada") {
+    caixa.innerHTML = '<div class="carregando">Buscando os seus roteiros...</div>';
+    carregaCatalogo().then(() => { if (abaAtual === "roteiros") desenhaAba("roteiros"); });
+    return;
+  }
+  if (catalogo.estado === "carregando") { caixa.innerHTML = '<div class="carregando">Buscando os seus roteiros...</div>'; return; }
+  const ate = rtVistoAte();
+  const linhas = catalogo.itens.map(it => ({ it, s: situacaoDoLink(it) })).sort((a, b) => String(b.s.ultimo).localeCompare(String(a.s.ultimo)));
+  const conta = { todos: linhas.length, aguardando: 0, revisao: 0, aprovados: 0, pendencia: 0 };
+  linhas.forEach(({ s }) => { if (s.st === "Aguardando") conta.aguardando++; if (s.st === "Em revisão") conta.revisao++; if (s.st === "Aprovado") conta.aprovados++; if (s.pend) conta.pendencia++; });
+  const passa = ({ s }) => estadoRt.filtro === "todos" || (estadoRt.filtro === "aguardando" && s.st === "Aguardando") || (estadoRt.filtro === "revisao" && s.st === "Em revisão")
+    || (estadoRt.filtro === "aprovados" && s.st === "Aprovado") || (estadoRt.filtro === "pendencia" && s.pend > 0);
+  const lista = linhas.filter(passa);
+  const FILTROS = [["todos", "Todos"], ["aguardando", "Aguardando"], ["revisao", "Em revisão"], ["aprovados", "Aprovados"], ["pendencia", "Com pendência"]];
+  caixa.innerHTML = `
+    ${!funciona.roteiro_visitas ? '<div class="pr-alerta" style="margin:0 0 12px">Falta criar a tabela das aberturas no banco. Rode o arquivo roteiro.sql no SQL Editor do Supabase. O resto da seção funciona.</div>' : ""}
+    ${catalogo.aviso ? `<div class="pr-alerta erro" style="margin:0 0 12px">${esc(catalogo.aviso)}</div>` : ""}
+    <div class="barra-ferr">
+      <div class="chips" id="rt-filtro">${FILTROS.map(([v, t]) => `<button type="button" data-f="${v}" class="${estadoRt.filtro === v ? "ativo" : ""}">${t}${conta[v] ? ` (${conta[v]})` : ""}</button>`).join("")}</div>
+      <span class="esp"></span>
+      <button class="btn" type="button" id="rt-atualiza">Atualizar lista</button>
+    </div>
+    <div class="tabela-caixa"><table class="rt-tabela"><thead><tr><th>Marca</th><th>Roteiros</th><th>Marca abriu</th><th>Pendências</th><th></th></tr></thead><tbody>${
+      lista.length ? lista.map(({ it, s }) => {
+        const prim = s.vis[0];
+        return `<tr class="clicavel${s.novo ? " rt-novo" : ""}" data-rt="${esc(it.id)}">
+          <td data-rot="Marca"><span class="rt-marca">${esc(it.marca || it.id)}</span>${s.novo ? ' <span class="pilula p-novo">novo</span>' : ""}<span class="sub">${esc([it.campanha, it.titulo].filter(Boolean).join(" · "))}${it.existe ? "" : " (arquivo não encontrado)"}</span></td>
+          <td data-rot="Roteiros">${s.total} ${s.total === 1 ? "roteiro" : "roteiros"} <span class="rt-st ${s.cls}">${esc(s.st)}</span></td>
+          <td data-rot="Marca abriu" style="white-space:nowrap">${prim ? esc(quandoCurto(prim.criado_em)) + (s.vis.length > 1 ? `<span class="sub">aberto ${s.vis.length}x</span>` : "") : '<span style="color:var(--suave)">Ainda não abriu</span>'}</td>
+          <td data-rot="Pendências">${s.pend ? `<span class="rt-pend">${s.pend} ${s.pend === 1 ? "comentário" : "comentários"}</span>` : '<span style="color:var(--suave)">-</span>'}</td>
+          <td class="rt-acoes"><button class="btn" type="button" data-copia="${esc(it.id)}">${ICONE.copiar}Copiar link</button> <a class="btn" href="${SITE_ROTEIRO + encodeURIComponent(it.id)}&previa=1" target="_blank" rel="noopener">Abrir</a></td>
+        </tr>`;
+      }).join("") : `<tr><td colspan="5"><p class="vazio">${linhas.length ? "Nenhum roteiro com esse filtro." : "Nenhum roteiro ainda. Quando um link novo for criado em roteiro/r/, ele aparece aqui sozinho."}</p></td></tr>`
+    }</tbody></table></div>
+    <p style="font-size:12px;color:var(--suave);margin:8px 2px 0">O botão Abrir abre a sua prévia, que não conta como abertura da marca. Clique na linha para ver os comentários.</p>`;
+
+  $("#rt-filtro").addEventListener("click", (e) => { const b = e.target.closest("[data-f]"); if (b) { estadoRt.filtro = b.dataset.f; desenhaAba("roteiros"); } });
+  $("#rt-atualiza").addEventListener("click", async () => { catalogo.estado = "carregando"; desenhaAba("roteiros"); await Promise.all([carregaCatalogo(), buscaRoteiros()]); desenhaAba("roteiros"); });
+  $("tbody", caixa).addEventListener("click", async (e) => {
+    const cp = e.target.closest("[data-copia]");
+    if (cp) { e.stopPropagation(); try { await navigator.clipboard.writeText(SITE_ROTEIRO + cp.dataset.copia); toast("Link copiado."); } catch (x) { toast("Não consegui copiar.", true); } return; }
+    if (e.target.closest("a")) return;
+    const tr = e.target.closest("tr[data-rt]"); if (!tr) return;
+    const it = catalogo.itens.find(x => x.id === tr.dataset.rt); if (it) detalheRoteiro(it);
+  });
+  /* tudo o que estava aqui já foi visto: o número do menu zera */
+  const tudo = [...dados.roteiro_respostas, ...dados.roteiro_visitas].map(x => x.criado_em).filter(Boolean).sort();
+  if (tudo.length && tudo[tudo.length - 1] > ate) setTimeout(() => rtGravaVisto(tudo[tudo.length - 1]), 1500);
+  novidadesRoteirosNoMenu();
+};
+
+function detalheRoteiro(it) {
+  const s = situacaoDoLink(it);
+  const blocos = it.partes.map((titulo, k) => {
+    const n = k + 1;
+    const resps = s.resps.filter(r => numeroDoRoteiro(r, s.total) === n);
+    const d = s.decs[n];
+    const st = !d ? ["Aguardando", "rt-aguardando"] : d === "aprovado" ? ["Aprovado", "rt-aprovado"] : ["Pediu ajuste", "rt-revisao"];
+    const coments = resps.flatMap(r => itensDaResposta(r).map(x => ({ ...x, r })));
+    return `<div class="rt-bloco">
+      <div class="rt-bloco-cab"><strong style="font-weight:400">${s.total > 1 ? "Roteiro " + n + ": " : ""}${esc(titulo || it.titulo || "")}</strong><span class="rt-st ${st[1]}">${st[0]}</span></div>
+      ${coments.length ? coments.map(c => `<div class="rt-coment${c.resolvido ? " feito" : ""}">
+        <small>${esc(c.rotulo)} · ${esc(quandoCurto(c.r.criado_em))}${c.r.nome ? " · " + esc(c.r.nome) : ""} · ${c.r.decisao === "aprovado" ? "junto com a aprovação" : "pedido de ajuste"}</small>
+        <p>${esc(c.texto)}</p>
+        ${c.elogio ? "" : `<button class="btn" type="button" data-resolve="${esc(c.r.id)}|${esc(c.chave)}">${c.resolvido ? "Desfazer resolvido" : "Marcar como resolvido"}</button>`}
+      </div>`).join("") : `<p class="vazio" style="padding:8px 0 2px;text-align:left">${resps.length ? "Sem comentários." : "A marca ainda não respondeu este roteiro."}</p>`}
+    </div>`;
+  }).join("");
+  abreJanela(`${it.marca || it.id}${it.campanha ? " · " + it.campanha : ""}`, `<div class="rt-det">
+    <p style="margin:0 0 12px;font-size:13px;color:var(--suave);word-break:break-all">${esc(SITE_ROTEIRO + it.id)}</p>
+    <h4>Roteiros deste link</h4>${blocos}
+    <h4>Quando a marca abriu</h4>
+    ${s.vis.length ? `<ol class="rt-aberturas">${s.vis.slice(-20).reverse().map(v => `<li>${esc(quandoCurto(v.criado_em))}</li>`).join("")}</ol>` : '<p class="vazio" style="text-align:left;padding:4px 0">Ainda não abriu.</p>'}
+  </div>`, `<button class="btn" type="button" id="rt-copiar">${ICONE.copiar}Copiar link</button><span class="esp"></span><a class="btn" href="${SITE_ROTEIRO + encodeURIComponent(it.id)}&previa=1" target="_blank" rel="noopener">Abrir prévia</a><button class="btn btn--forte" type="button" data-fecha2>Fechar</button>`, true);
+  $("[data-fecha2]", janela).addEventListener("click", () => janela.close());
+  $("#rt-copiar").addEventListener("click", async () => { try { await navigator.clipboard.writeText(SITE_ROTEIRO + it.id); toast("Link copiado."); } catch (x) { toast("Não consegui copiar.", true); } });
+  $$("[data-resolve]", janela).forEach(b => b.addEventListener("click", async () => {
+    const [rid, chave] = b.dataset.resolve.split("|");
+    const r = dados.roteiro_respostas.find(x => String(x.id) === rid); if (!r) return;
+    const atual = Array.isArray(r.resolvidos) ? r.resolvidos.slice() : [];
+    const nova = atual.includes(chave) ? atual.filter(x => x !== chave) : [...atual, chave];
+    const tudoResolvido = itensDaResposta({ ...r, resolvidos: nova }).every(x => x.resolvido || x.elogio);
+    b.disabled = true;
+    const { error } = await sb.from("roteiro_respostas").update({ resolvidos: nova, resolvida: tudoResolvido }).eq("id", r.id);
+    if (error) { toast(explica(error, "roteiro_respostas"), true); b.disabled = false; return; }
+    r.resolvidos = nova; r.resolvida = tudoResolvido;
+    detalheRoteiro(it);
+    if (abaAtual === "roteiros") { const c = $("#aba-roteiros"); DESENHA.roteiros(c); }
+  }));
 }
 
 /* =====================================================================
