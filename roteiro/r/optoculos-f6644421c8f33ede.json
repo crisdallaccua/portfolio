@@ -1,0 +1,100 @@
+{
+  "marca": "Opt Óculos",
+  "campanha": "Natal 2026 · Óculos de sol",
+  "titulo": "Três presentes de uma vez",
+  "objetivo": "Mostrar, como uma dica de amiga, que dá pra resolver os presentes de Natal e ainda se presentear com óculos de sol, deixando claras as duas ofertas da campanha e que o benefício é sempre no óculos de menor valor.",
+  "formato": "Vídeo vertical · cerca de 26 s",
+  "creator": "Cris Dall' Accua",
+  "imagem": {
+    "src": "https://optoculos.vteximg.com.br/arquivos/ids/299880-800-800/OCULOSDESOL-GUESS-GU00254-69Z-55-1.png",
+    "alt": "Óculos de sol feminino Guess na cor vinho"
+  },
+  "gancho": "Três presentes de Natal resolvidos de uma vez só.",
+  "clima": {
+    "texto": "Luz natural, fundo claro e cortes secos entre os três modelos. O clima é de dica de amiga na correria boa de fim de ano, com os óculos sempre em close.",
+    "imagem": {
+      "src": "https://optoculos.vteximg.com.br/arquivos/ids/229956/Banner-Categoria-Sol-Feminino.jpg",
+      "alt": "Mulher sorrindo com óculos de sol de armação rosé",
+      "legenda": "Referência da marca para a luz e o tom leve."
+    },
+    "itens": [
+      {
+        "nome": "Vinho",
+        "cor": "#6B2633",
+        "texto": "O toque de Natal nos detalhes, sem exagero"
+      },
+      {
+        "nome": "Rosé",
+        "cor": "#D9A79A",
+        "texto": "O brilho das armações em close"
+      },
+      {
+        "nome": "Areia",
+        "cor": "#EFE7DD",
+        "texto": "Fundo claro e luz de janela"
+      }
+    ]
+  },
+  "cenas": [
+    {
+      "fala": "Três presentes de Natal resolvidos de uma vez só.",
+      "visual": "Abro os três óculos de sol em leque na mão, em close.",
+      "tela": "3 presentes de uma vez",
+      "tempo": "0 a 3 s"
+    },
+    {
+      "fala": "Um pra mãe, um pro marido e um pra mim.",
+      "visual": "Corte seco a cada \"um\": seguro cada modelo perto da câmera.",
+      "tela": "mãe · marido · eu",
+      "tempo": "3 a 6 s"
+    },
+    {
+      "fala": "Na Opt Óculos, levando dois óculos de sol, o de menor valor sai com cinquenta por cento de desconto.",
+      "visual": "Coloco dois óculos na mesa.",
+      "tela": "2 óculos: 50% no de menor valor",
+      "tempo": "6 a 12 s"
+    },
+    {
+      "fala": "Levando três, o de menor valor sai de graça.",
+      "visual": "Coloco o terceiro óculos ao lado dos outros dois.",
+      "tela": "3 óculos: o de menor valor sai grátis",
+      "tempo": "12 a 15 s"
+    },
+    {
+      "fala": "Aí tu escolhe: leva dois ou leva três.",
+      "visual": "Mostro dois óculos numa mão e três na outra.",
+      "tela": "leva 2 ou leva 3",
+      "tempo": "15 a 18 s"
+    },
+    {
+      "fala": "Tem modelo pra todo estilo, do clássico ao mais ousado.",
+      "visual": "Close rápido de cada modelo no rosto, um corte por modelo.",
+      "tela": "do clássico ao mais ousado",
+      "tempo": "18 a 21 s"
+    },
+    {
+      "fala": "Clica em Saiba Mais e escolhe os teus no site ou na Opt mais perto de ti.",
+      "visual": "Apareço com os óculos no rosto e sorrio.",
+      "tela": "optoculos.com.br · lojas Opt",
+      "tempo": "21 a 26 s"
+    }
+  ],
+  "naoPodeFaltar": [
+    "As duas ofertas: levando dois óculos de sol, 50% de desconto no de menor valor; levando três, o de menor valor sai de graça",
+    "Deixar claro que o benefício é sempre no óculos de menor valor e que o cliente escolhe uma das duas ofertas",
+    "Presentear quem a gente ama e também se presentear",
+    "Gancho forte nos primeiros 3 segundos",
+    "3 modelos de óculos de sol diferentes, valorizando a variedade de estilos",
+    "Closes dos produtos com movimentos e cortes dinâmicos",
+    "Convite para o site ou a loja Opt mais próxima, com o Saiba Mais",
+    "Nenhum preço de produto",
+    "Texto legal na edição: Válido até 31/12/2026. Óculos de sol selecionados. Benefício aplicado ao produto de menor valor. Ofertas não cumulativas. Consulte os modelos participantes na loja."
+  ],
+  "gravacao": [
+    "Óculos sem etiquetas e sem adesivos",
+    "Nenhum material de outras campanhas no enquadramento",
+    "Três modelos bem diferentes entre si, do clássico ao mais ousado",
+    "Luz natural de janela e fundo claro",
+    "Fala direto para a câmera, com som limpo e cortes secos"
+  ]
+}
