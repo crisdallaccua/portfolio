@@ -231,11 +231,30 @@ function render(r) {
   document.getElementById('aprovar').addEventListener('click', () => enviar('aprovado'));
 }
 
+// Registra que a marca abriu o link (aparece no painel da Cris, na seção Roteiros).
+// Não conta: link com &previa=1, navegador onde a Cris está logada no painel, e recarregar a mesma aba.
+function registraAbertura() {
+  try {
+    if (!B || !id || new URLSearchParams(location.search).get('previa') === '1') return;
+    if (localStorage.getItem('nao-contar-visita') === '1') return;
+    for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i) || ''; if (/^sb-.+-auth-token$/.test(k)) return; }
+    const marcaAba = 'roteiro-aberto-' + id;
+    if (sessionStorage.getItem(marcaAba)) return;
+    sessionStorage.setItem(marcaAba, '1');
+    fetch(B.url + '/rest/v1/roteiro_visitas', { method: 'POST', keepalive: true,
+      headers: { apikey: B.chave, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify({ roteiro: id }) })
+      .then(() => fetch(B.url + '/functions/v1/aviso-roteiro', { method: 'POST', keepalive: true,
+        headers: { apikey: B.chave, 'Content-Type': 'application/json' }, body: JSON.stringify({ roteiro: id }) }))
+      .catch(() => {});
+  } catch (e) {}
+}
+
 if (!id) {
   app.innerHTML = '<p class="erro">Este link de roteiro está incompleto. Confira o endereço que você recebeu.</p>';
 } else {
   fetch('r/' + id + '.json', { cache: 'no-store' })
     .then(r => { if (!r.ok) throw 0; return r.json(); })
+    .then(r => { registraAbertura(); return r; })
     .then(r => (Array.isArray(r.roteiros) && window.renderMulti) ? window.renderMulti(r, { app, esc, lerRascunho, guardar, chave, id, B, AVISO_URL }) : render(r))
     .catch(() => { app.innerHTML = '<p class="erro">Não encontrei este roteiro. Confira o link que você recebeu.</p>'; });
 }
