@@ -12,6 +12,11 @@
   "gancho": "Meu sofá parecia de sala de espera.",
   "clima": {
     "texto": "Sala real, luz natural de janela para valorizar as cores e a textura das peças. O sofá do dia a dia, arrumado mas sem graça, vira um cantinho quente e acolhedor, com o terracota liso contrastando com as faixas em tons terrosos.",
+    "imagem": {
+      "src": "https://crisdallaccua.com/roteiro/img/feitonotear-lancamento.jpg",
+      "alt": "Composição de referência do lançamento no sofá",
+      "legenda": "Referência de composição enviada pela Feito no Tear"
+    },
     "itens": [
       {
         "nome": "Terracota",
