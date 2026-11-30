@@ -89,6 +89,12 @@ textarea{min-height:90px;resize:vertical}
 .resumo{font-size:.95rem;color:var(--apoio)}
 .acoes{display:flex;gap:12px;flex-wrap:wrap}
 .status{font-weight:500}
+.opcoes{display:grid;gap:12px}
+.opcao{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:start;border:1.5px solid var(--linha);padding:18px;cursor:pointer;background:var(--card)}
+.opcao input{grid-row:span 2;width:22px;height:22px;margin:4px 0 0;accent-color:var(--cafe)}
+.opcao .gancho{font-size:clamp(1.2rem,3.4vw,1.5rem)}
+.opcao.marcada{border-color:var(--caramelo);background:#F7F2EC}
+.opcao:has(input:focus-visible){outline:3px solid var(--caramelo);outline-offset:2px}
 .feito{text-align:center;padding:40px 20px}
 .feito h2{font-size:2rem;margin-bottom:10px}
 footer{text-align:center;font-size:.85rem;color:var(--apoio);padding-top:36px}
@@ -138,7 +144,13 @@ ${r.imagem && r.imagem.tipo === 'logo' ? `<figure class="logo-marca"><img src="$
     ${r.imagem && r.imagem.tipo !== 'logo' ? `<figure class="foto-prod"><img src="${esc(r.imagem.src)}" alt="${esc(r.imagem.alt || r.campanha)}" onerror="this.closest('figure').remove()"></figure>` : ''}
   </header>
   <p class="aviso">Leia com calma. Para mudar alguma coisa, toque em <b>Comentar esta cena</b>. No final, é só aprovar ou pedir os ajustes.</p>
-  <section class="card"><span class="rot">O gancho</span><p class="gancho">“${esc(r.gancho)}”</p></section>
+  ${Array.isArray(r.ganchos) && r.ganchos.length > 1 ? `<section class="card" id="bloco-gancho"><div><span class="rot">O gancho</span><h2>Escolha o <em>gancho</em></h2></div>
+    <p class="resumo">As duas opções levam para o mesmo roteiro. Marque a que vocês preferem.</p>
+    <div class="opcoes" role="radiogroup" aria-label="Escolha do gancho">${r.ganchos.map((g, i) => `
+      <label class="opcao${rasc.gancho === i+1 ? ' marcada' : ''}"><input type="radio" name="gancho" value="${i+1}"${rasc.gancho === i+1 ? ' checked' : ''}>
+        <span class="rot">Opção ${i+1}</span><span class="gancho">“${esc(g)}”</span></label>`).join('')}
+    </div></section>`
+  : `<section class="card"><span class="rot">O gancho</span><p class="gancho">“${esc(r.gancho)}”</p></section>`}
   ${r.clima ? `<section class="card"><div><span class="rot">Mood board</span><h2>O clima do <em>vídeo</em></h2></div>
     ${r.clima.texto ? `<p>${esc(r.clima.texto)}</p>` : ''}
     <div class="clima">
@@ -181,17 +193,22 @@ ${r.imagem && r.imagem.tipo === 'logo' ? `<figure class="logo-marca"><img src="$
   const estado = () => {
     const cenas = {};
     app.querySelectorAll('.cena textarea').forEach(t => { if (t.value.trim()) cenas[t.dataset.n] = t.value.trim(); });
-    return { cenas, geral: document.getElementById('geral').value, nome: document.getElementById('nome').value };
+    const g = app.querySelector('input[name="gancho"]:checked');
+    return { cenas, geral: document.getElementById('geral').value, nome: document.getElementById('nome').value, gancho: g ? Number(g.value) : null };
   };
+  const temGanchos = Array.isArray(r.ganchos) && r.ganchos.length > 1;
   const atualizar = () => {
     const s = estado(); guardar(s);
     const n = Object.keys(s.cenas);
     app.querySelectorAll('.cena').forEach((li, i) => li.classList.toggle('tem', !!s.cenas[i+1]));
-    document.getElementById('resumo').textContent = n.length
+    app.querySelectorAll('.opcao').forEach(l => l.classList.toggle('marcada', l.querySelector('input').checked));
+    const txtGancho = temGanchos ? (s.gancho ? 'Gancho escolhido: opção ' + s.gancho + '. ' : 'Falta escolher o gancho. ') : '';
+    document.getElementById('resumo').textContent = txtGancho + (n.length
       ? 'Você comentou ' + (n.length === 1 ? 'a cena ' : 'as cenas ') + n.join(', ') + '.'
-      : 'Nenhuma cena comentada até agora.';
+      : 'Nenhuma cena comentada até agora.');
   };
   app.addEventListener('input', atualizar);
+  app.addEventListener('change', atualizar);
   atualizar();
 
   app.querySelectorAll('.comentar').forEach(b => b.addEventListener('click', () => {
@@ -210,12 +227,17 @@ ${r.imagem && r.imagem.tipo === 'logo' ? `<figure class="logo-marca"><img src="$
     if (decisao === 'ajuste' && !Object.keys(s.cenas).length && !s.geral.trim()) {
       st.textContent = 'Conte o que você quer ajustar: comente uma cena ou escreva no comentário geral.'; return;
     }
+    if (temGanchos && !s.gancho) {
+      st.textContent = 'Antes de enviar, escolha o gancho lá no começo do roteiro.';
+      document.getElementById('bloco-gancho').scrollIntoView({ behavior: 'smooth', block: 'center' }); return;
+    }
     if (!B) { st.textContent = 'O envio não está disponível agora. Responda pela mensagem em que você recebeu este link.'; return; }
     app.querySelectorAll('.acoes .btn').forEach(b => b.disabled = true);
     st.textContent = 'Enviando…';
     try {
       const corpo = { roteiro: id, marca: r.marca, titulo: r.campanha + ' · ' + r.titulo, decisao,
-        nome: s.nome.trim() || null, geral: s.geral.trim() || null,
+        nome: s.nome.trim() || null,
+        geral: [temGanchos && s.gancho ? 'Gancho escolhido: opção ' + s.gancho + ' ("' + r.ganchos[s.gancho-1] + '")' : '', s.geral.trim()].filter(Boolean).join('\n\n') || null,
         cenas: Object.entries(s.cenas).map(([cena, comentario]) => ({ cena: Number(cena), comentario })) };
       const resp = await fetch(B.url + '/rest/v1/roteiro_respostas', { method: 'POST',
         headers: { apikey: B.chave, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify(corpo) });
