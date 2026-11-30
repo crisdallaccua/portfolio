@@ -3,7 +3,7 @@
   "campanha": "Natal 2026 · Óculos de sol",
   "titulo": "Três presentes de uma vez",
   "objetivo": "Mostrar, como uma dica de amiga, que dá pra resolver os presentes de Natal e ainda se presentear com óculos de sol, deixando claras as duas ofertas da campanha e que o benefício é sempre no óculos de menor valor.",
-  "formato": "Vídeo vertical · cerca de 26 s",
+  "formato": "Vídeo vertical · cerca de 29 s",
   "creator": "Cris Dall' Accua",
   "imagem": {
     "tipo": "logo",
@@ -44,40 +44,46 @@
       "tempo": "0 a 3 s"
     },
     {
+      "fala": "Todo Natal eu presenteio todo mundo e fico por último.",
+      "visual": "Falo direto pra câmera, com os três óculos na mão.",
+      "tela": "eu sempre por último",
+      "tempo": "3 a 6 s"
+    },
+    {
       "fala": "Um pra mãe, um pro marido e um pra mim.",
       "visual": "Corte seco a cada \"um\": seguro cada modelo perto da câmera.",
       "tela": "mãe · marido · eu",
-      "tempo": "3 a 6 s"
+      "tempo": "6 a 9 s"
     },
     {
       "fala": "Na Opt Óculos, levando dois óculos de sol, o de menor valor sai com cinquenta por cento de desconto.",
       "visual": "Coloco dois óculos na mesa.",
       "tela": "2 óculos: 50% no de menor valor",
-      "tempo": "6 a 12 s"
+      "tempo": "9 a 15 s"
     },
     {
       "fala": "Levando três, o de menor valor sai de graça.",
       "visual": "Coloco o terceiro óculos ao lado dos outros dois.",
       "tela": "3 óculos: o de menor valor sai grátis",
-      "tempo": "12 a 15 s"
+      "tempo": "15 a 18 s"
     },
     {
       "fala": "Aí tu escolhe: leva dois ou leva três.",
       "visual": "Mostro dois óculos numa mão e três na outra.",
       "tela": "leva 2 ou leva 3",
-      "tempo": "15 a 18 s"
+      "tempo": "18 a 20 s"
     },
     {
       "fala": "Tem modelo pra todo estilo, do clássico ao mais ousado.",
       "visual": "Close rápido de cada modelo no rosto, um corte por modelo.",
-      "tela": "do clássico ao mais ousado",
-      "tempo": "18 a 21 s"
+      "tela": "+40 lojas · produtos originais",
+      "tempo": "20 a 23 s"
     },
     {
       "fala": "Clica em Saiba Mais e escolhe os teus no site ou na Opt mais perto de ti.",
       "visual": "Apareço com os óculos no rosto e sorrio.",
       "tela": "optoculos.com.br · lojas Opt",
-      "tempo": "21 a 26 s"
+      "tempo": "23 a 29 s"
     }
   ],
   "naoPodeFaltar": [
