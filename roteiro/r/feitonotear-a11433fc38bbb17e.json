@@ -1,0 +1,98 @@
+{
+  "marca": "Feito no Tear",
+  "campanha": "Conjunto Decorativo para sofá Cru/Terra cota",
+  "titulo": "O sofá que ganhou personalidade",
+  "objetivo": "Mostrar a transformação de um cantinho da sala com a manta Mary cru e as almofadas terracota, para quem assiste imaginar o kit no próprio sofá e ver como montar a composição em casa.",
+  "formato": "Vídeo vertical para anúncio · cerca de 38 s",
+  "creator": "Cris Dall' Accua",
+  "imagem": {
+    "src": "https://acdn-us.mitiendanube.com/stores/006/312/159/products/kit-mary-cru-f1ee7600699947952917810232840811-1024-1024.webp",
+    "alt": "Conjunto Decorativo para sofá Cru/Terra cota, 4 peças"
+  },
+  "gancho": "Opção 1: Meu sofá parecia de sala de espera. · Opção 2: Ninguém tinha vontade de sentar nesse sofá.",
+  "clima": {
+    "texto": "Sala real, luz natural de janela e textura em close. O sofá do dia a dia, arrumado mas sem graça, vira um cantinho quente e acolhedor, sem ficar pesado.",
+    "imagem": {
+      "src": "https://acdn-us.mitiendanube.com/stores/006/312/159/products/kit-mary-cru-terra-61cf66aac101fdbc5b17810232839086-1024-1024.webp",
+      "alt": "Manta Mary cru com almofadas terracota no sofá",
+      "legenda": "Referência do site da Feito no Tear"
+    },
+    "itens": [
+      {
+        "nome": "Cru",
+        "cor": "#EDE4D3",
+        "texto": "A manta Mary, base clara que deixa a trama em relevo aparecer"
+      },
+      {
+        "nome": "Terracota",
+        "cor": "#B4583B",
+        "texto": "A cor que faltava, na almofada lisa e no desenho da Maitê"
+      },
+      {
+        "nome": "Tons de terra",
+        "cor": "#8B6B4E",
+        "texto": "O desenho do tear manual e a luz quente de fim de tarde"
+      }
+    ]
+  },
+  "cenas": [
+    {
+      "fala": "Meu sofá parecia de sala de espera. (ou opção 2: Ninguém tinha vontade de sentar nesse sofá.)",
+      "visual": "Plano aberto do sofá como ele fica no dia a dia, arrumado e sem o kit. O kit fica dobrado no canto do quadro, fora do sofá.",
+      "tela": "sala de espera?",
+      "tempo": "0 a 2 s"
+    },
+    {
+      "fala": "Tava sem personalidade, sabe? Parecia que faltava alguma coisa.",
+      "visual": "Continuo no mesmo plano do antes, olhando pro sofá.",
+      "tela": "faltava alguma coisa",
+      "tempo": "2 a 5 s"
+    },
+    {
+      "fala": "E faltava: quatro peças.",
+      "visual": "Tela dividida por uns 2 s: o antes em cima e o depois embaixo, no mesmo enquadramento. Volta o antes e eu pego o kit no canto.",
+      "tela": "4 peças",
+      "tempo": "5 a 8 s"
+    },
+    {
+      "fala": "Primeiro a manta Mary, caindo na frente, que é onde aparece o relevo. Atrás, a terracota lisa. Do lado, a Maitê. E na frente, a baguete Maitê, com os pingentes.",
+      "visual": "Monto na ordem: a manta Mary cru com uma parte caindo pela frente do assento, a almofada Básica terracota no encosto, a Maitê ao lado e a baguete Maitê na frente das duas. Close: passo a mão sobre o relevo da manta.",
+      "tela": "manta Mary · Básica · Maitê · baguete Maitê",
+      "tempo": "8 a 17 s"
+    },
+    {
+      "fala": "Essas duas são tecidas em tear manual. Dá pra ver no desenho.",
+      "visual": "Close da almofada e da baguete Maitê juntas no quadro, mostrando o desenho e os pingentes.",
+      "tela": "tecidas em tear manual",
+      "tempo": "17 a 21 s"
+    },
+    {
+      "fala": "É o mesmo sofá, só que agora com personalidade.",
+      "visual": "1 s de silêncio e corte direto do sofá de antes para o sofá pronto, no mesmo enquadramento e com a mesma luz. O resultado fica parado na tela.",
+      "tela": "mesmo sofá",
+      "tempo": "21 a 25 s"
+    },
+    {
+      "fala": "O que eu mais gostei foi o terracota com o cru. A sala ganhou a cor que faltava, ganhou o toque que faltava. Esse kit tá no site da Feito no Tear. Usa o cupom BEMVINDO10 e deixa o teu sofá com cara de casa.",
+      "visual": "Sento no sofá pronto e ajeito a baguete.",
+      "tela": "feitonotear.com.br · cupom BEMVINDO10 · 10% OFF na 1ª compra",
+      "tempo": "25 a 39 s"
+    }
+  ],
+  "naoPodeFaltar": [
+    "O antes mostra o sofá como ele fica no dia a dia, ainda sem o kit.",
+    "Montagem na ordem: manta Mary cru, almofada Básica terracota no encosto, almofada Maitê ao lado e baguete Maitê na frente, com os pingentes à vista.",
+    "Uma parte da manta caindo pela frente do assento, para a câmera pegar o relevo da trama.",
+    "Dois closes durante a montagem: a mão no relevo da manta e o desenho da Maitê com os pingentes da baguete.",
+    "A fala do tear manual enquanto o desenho aparece na tela.",
+    "Corte direto do antes para o depois, com o resultado parado na tela por alguns segundos.",
+    "Fechamento com o que eu mais gostei na composição e o convite para conhecer o kit na Feito no Tear."
+  ],
+  "gravacao": [
+    "Celular apoiado no mesmo lugar e com a mesma luz no plano aberto do antes e do depois.",
+    "Depois do plano aberto, aproximo a câmera para refazer os gestos de ajeitar a manta e a baguete.",
+    "A tela dividida da cena 3 usa os mesmos planos do antes e do depois, montada na edição.",
+    "Luz natural de janela, sem luz amarela misturada.",
+    "Peças passadas e sem marcas de dobra para o depois."
+  ]
+}
