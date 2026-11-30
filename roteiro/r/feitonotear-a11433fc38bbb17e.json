@@ -9,7 +9,7 @@
     "src": "https://acdn-us.mitiendanube.com/stores/006/312/159/products/kit-mary-cru-f1ee7600699947952917810232840811-1024-1024.webp",
     "alt": "Conjunto Decorativo para sofá Cru/Terra cota, 4 peças"
   },
-  "gancho": "Opção 1: Meu sofá parecia de sala de espera. · Opção 2: Ninguém tinha vontade de sentar nesse sofá. (Para escolher, é só comentar na cena 1 qual opção vocês preferem.)",
+  "gancho": "Meu sofá parecia de sala de espera.",
   "clima": {
     "texto": "Sala real, luz natural de janela e textura em close. O sofá do dia a dia, arrumado mas sem graça, vira um cantinho quente e acolhedor, sem ficar pesado.",
     "imagem": {
@@ -37,9 +37,9 @@
   },
   "cenas": [
     {
-      "fala": "Opção 1: Meu sofá parecia de sala de espera. · Opção 2: Ninguém tinha vontade de sentar nesse sofá.",
+      "fala": "O gancho que vocês escolherem lá em cima.",
       "visual": "Plano aberto do sofá como ele fica no dia a dia, arrumado e sem o kit. O kit fica dobrado no canto do quadro, fora do sofá.",
-      "tela": "sala de espera?",
+      "tela": "o texto do gancho escolhido",
       "tempo": "0 a 2 s"
     },
     {
@@ -94,5 +94,9 @@
     "A tela dividida da cena 3 usa os mesmos planos do antes e do depois, montada na edição.",
     "Luz natural de janela, sem luz amarela misturada.",
     "Peças passadas e sem marcas de dobra para o depois."
+  ],
+  "ganchos": [
+    "Meu sofá parecia de sala de espera.",
+    "Ninguém tinha vontade de sentar nesse sofá."
   ]
 }
