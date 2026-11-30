@@ -9,7 +9,7 @@
     "src": "https://acdn-us.mitiendanube.com/stores/006/312/159/products/kit-mary-cru-f1ee7600699947952917810232840811-1024-1024.webp",
     "alt": "Conjunto Decorativo para sofá Cru/Terra cota, 4 peças"
   },
-  "gancho": "Opção 1: Meu sofá parecia de sala de espera. · Opção 2: Ninguém tinha vontade de sentar nesse sofá.",
+  "gancho": "Opção 1: Meu sofá parecia de sala de espera. · Opção 2: Ninguém tinha vontade de sentar nesse sofá. (Para escolher, é só comentar na cena 1 qual opção vocês preferem.)",
   "clima": {
     "texto": "Sala real, luz natural de janela e textura em close. O sofá do dia a dia, arrumado mas sem graça, vira um cantinho quente e acolhedor, sem ficar pesado.",
     "imagem": {
@@ -37,7 +37,7 @@
   },
   "cenas": [
     {
-      "fala": "Meu sofá parecia de sala de espera. (ou opção 2: Ninguém tinha vontade de sentar nesse sofá.)",
+      "fala": "Opção 1: Meu sofá parecia de sala de espera. · Opção 2: Ninguém tinha vontade de sentar nesse sofá.",
       "visual": "Plano aberto do sofá como ele fica no dia a dia, arrumado e sem o kit. O kit fica dobrado no canto do quadro, fora do sofá.",
       "tela": "sala de espera?",
       "tempo": "0 a 2 s"
@@ -73,8 +73,8 @@
       "tempo": "21 a 25 s"
     },
     {
-      "fala": "O que eu mais gostei foi o terracota com o cru. A sala ganhou a cor que faltava, ganhou o toque que faltava. Esse kit tá no site da Feito no Tear. Usa o cupom BEMVINDO10 e deixa o teu sofá com cara de casa.",
-      "visual": "Sento no sofá pronto e ajeito a baguete.",
+      "fala": "O que eu mais gostei foi o terracota com o cru. A sala ganhou a cor que faltava, ganhou o toque que faltava. Esse kit tá no site da Feito no Tear. Use o cupom BEMVINDO10 e deixe o seu sofá com cara de casa.",
+      "visual": "Sento no sofá pronto com uma xícara de chá nas mãos, me acomodo na manta e aproveito o cantinho.",
       "tela": "feitonotear.com.br · cupom BEMVINDO10 · 10% OFF na 1ª compra",
       "tempo": "25 a 39 s"
     }
