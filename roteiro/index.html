@@ -232,10 +232,12 @@ function render(r) {
 }
 
 // Registra que a marca abriu o link (aparece no painel da Cris, na seção Roteiros).
-// Não conta: link com &previa=1, navegador onde a Cris está logada no painel, e recarregar a mesma aba.
+// Não conta: link com &previa=1 (e o navegador que abriu esse link fica marcado como da Cris e não conta mais),
+// navegador onde a Cris está logada no painel, e recarregar a mesma aba.
 function registraAbertura() {
   try {
-    if (!B || !id || new URLSearchParams(location.search).get('previa') === '1') return;
+    if (new URLSearchParams(location.search).get('previa') === '1') { try { localStorage.setItem('nao-contar-visita', '1'); } catch (e) {} return; }
+if (!B || !id) return;
     if (localStorage.getItem('nao-contar-visita') === '1') return;
     for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i) || ''; if (/^sb-.+-auth-token$/.test(k)) return; }
     const marcaAba = 'roteiro-aberto-' + id;
