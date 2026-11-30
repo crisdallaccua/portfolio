@@ -40,6 +40,9 @@ p{margin:0}em{font-style:italic;color:var(--caramelo)}
 .hero-txt{display:grid;gap:18px}
 .foto-prod{margin:0;background:#fff;aspect-ratio:1;display:grid;place-items:center;overflow:hidden;box-shadow:0 10px 24px rgba(0,0,0,.25)}
 .foto-prod img{width:100%;height:100%;object-fit:contain;display:block}
+/* sem produto específico: logo da marca pequeno, numa bolinha, como foto de perfil */
+.logo-marca{margin:0;width:64px;height:64px;border-radius:50%;background:#fff;overflow:hidden;display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.logo-marca img{width:84%;height:84%;object-fit:contain;display:block}
 @media(max-width:640px){.hero.com-foto{grid-template-columns:1fr}.foto-prod{max-width:320px;width:100%;justify-self:center;order:-1}}
 .clima{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px}
 .clima figure{margin:0;overflow:hidden;min-height:260px;background:var(--linho)}
@@ -121,8 +124,9 @@ function render(r) {
   const rasc = lerRascunho();
   const coments = rasc.cenas || {};
   app.innerHTML = `
-  <header class="hero${r.imagem ? ' com-foto' : ''}">
+  <header class="hero${r.imagem && r.imagem.tipo !== 'logo' ? ' com-foto' : ''}">
     <div class="hero-txt">
+${r.imagem && r.imagem.tipo === 'logo' ? `<figure class="logo-marca"><img src="${esc(r.imagem.src)}" alt="${esc(r.imagem.alt || r.marca)}" onerror="this.closest('figure').remove()"></figure>` : ''}
     <p class="rot">${esc(r.marca)} · ${esc(r.campanha)}</p>
     <h1>${esc(r.marca)} <em>&amp;</em> Cris · ${esc(r.titulo)}</h1>
     <p class="obj">${esc(r.objetivo)}</p>
@@ -131,7 +135,7 @@ function render(r) {
       <div><span class="rot">Creator</span><b>${esc(r.creator)}</b></div>
     </div>
     </div>
-    ${r.imagem ? `<figure class="foto-prod"><img src="${esc(r.imagem.src)}" alt="${esc(r.imagem.alt || r.campanha)}" onerror="this.closest('figure').remove()"></figure>` : ''}
+    ${r.imagem && r.imagem.tipo !== 'logo' ? `<figure class="foto-prod"><img src="${esc(r.imagem.src)}" alt="${esc(r.imagem.alt || r.campanha)}" onerror="this.closest('figure').remove()"></figure>` : ''}
   </header>
   <p class="aviso">Leia com calma. Para mudar alguma coisa, toque em <b>Comentar esta cena</b>. No final, é só aprovar ou pedir os ajustes.</p>
   <section class="card"><span class="rot">O gancho</span><p class="gancho">“${esc(r.gancho)}”</p></section>
