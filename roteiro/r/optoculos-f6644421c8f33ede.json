@@ -6,6 +6,7 @@
   "formato": "Vídeo vertical · cerca de 26 s",
   "creator": "Cris Dall' Accua",
   "imagem": {
+    "tipo": "logo",
     "src": "https://optoculos.vteximg.com.br/arquivos/logo.png",
     "alt": "Logo da Opt Óculos"
   },
