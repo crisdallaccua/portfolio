@@ -1,0 +1,43 @@
+{
+  "sobre": "Valores padrão de todas as propostas. Mudou o preço? Troque aqui e vale para todas. Para um preço especial de uma marca só, use \"precos\" no arquivo da marca, em proposta/p/<id>.json, com o mesmo id daqui.",
+  "validadeDias": 15,
+  "numeros": [
+    { "valor": "+450", "rotulo": "vídeos" },
+    { "valor": "+200", "rotulo": "marcas" },
+    { "valor": "5,0", "rotulo": "em 45 avaliações" }
+  ],
+  "avulso": [
+    { "id": "avulso-1", "qtd": 1, "preco": 357 },
+    { "id": "avulso-2", "qtd": 2, "preco": 600 },
+    { "id": "avulso-3", "qtd": 3, "preco": 800 },
+    { "id": "avulso-4", "qtd": 4, "preco": 960 },
+    { "id": "avulso-8", "qtd": 8, "preco": 1920 },
+    { "id": "avulso-10", "qtd": 10, "preco": 2400 }
+  ],
+  "mensal": [
+    { "id": "mensal-4", "qtd": 4, "preco": 880 },
+    { "id": "mensal-6", "qtd": 6, "preco": 1320 },
+    { "id": "mensal-8", "qtd": 8, "preco": 1680 },
+    { "id": "mensal-10", "qtd": 10, "preco": 2000 },
+    { "id": "mensal-15", "qtd": 15, "preco": 3000 },
+    { "id": "mensal-20", "qtd": 20, "preco": 4000 }
+  ],
+  "pro": [
+    { "id": "UGC 1", "preco": 427, "itens": ["1 vídeo", "Teste A/B (2 ganchos)", "Roteiro, gravação e edição", "Ads por 6 meses"] },
+    { "id": "UGC 2", "preco": 750, "selo": "Mais escolhido", "itens": ["3 vídeos", "Roteiro, gravação e edição", "Ads por 6 meses"] },
+    { "id": "UGC 3", "preco": 1440, "itens": ["5 vídeos + 3 fotos", "Roteiro, gravação e edição", "Ads por 6 meses"] }
+  ],
+  "adicionais": [
+    { "id": "gancho", "nome": "Teste A/B (gancho extra)", "preco": 70 },
+    { "id": "fotos", "nome": "3 fotos do produto", "preco": 100 },
+    { "id": "ads90", "nome": "+90 dias de uso em Ads", "preco": 107 },
+    { "id": "collab", "nome": "Collab no meu perfil", "preco": 100 },
+    { "id": "stories", "nome": "3 stories no meu perfil", "preco": 230 },
+    { "id": "tiktok", "nome": "Repost no TikTok", "preco": 100 }
+  ],
+  "destaques": [
+    { "marca": "Profuse", "capa": "../destaque1.jpg?v=2", "youtube": "cMijf_BG4WY", "numero": "+393 mil", "rotulo": "views no reels" },
+    { "marca": "Di Santinni", "capa": "../destaque2.jpg?v=2", "youtube": "4mo9ijTNsSQ", "numero": "+1,7M", "rotulo": "views no reels" },
+    { "marca": "Agustin Fernandez", "capa": "../destaque3.jpg?v=2", "youtube": "874zx_g4C10", "numero": "+117 mil", "rotulo": "views no reels" }
+  ]
+}

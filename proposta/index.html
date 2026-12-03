@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Proposta comercial · Cris Dall' Accua</title>
+<meta name="description" content="Formatos, valores e como funciona a parceria com a sua marca.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cris Dall' Accua">
+<meta property="og:title" content="Proposta comercial · Cris Dall' Accua">
+<meta property="og:description" content="Formatos, valores e como funciona a parceria com a sua marca.">
+<meta property="og:image" content="https://crisdallaccua.com/proposta/previa.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cris Dall' Accua · Proposta comercial">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#3B322B">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tenor+Sans&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* Proposta comercial · identidade do site crisdallaccua.com (paleta Caramelo)
+   Tenor Sans nos títulos, Jost nos textos. Os valores vêm de valores.json
+   e, se houver, os dados da marca vêm de p/<id>.json. */
+:root{--linho:#EFE9E1;--cafe:#3B322B;--apoio:#5F5044;--caramelo:#A9825F;--bloco:#D8C3AC;--linha:#D9CFC3;--card:#FFFFFF;--papel:#F7F2EC;
+--titulo:"Tenor Sans",Georgia,serif;--texto:"Jost",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light}
+*{box-sizing:border-box;min-width:0}html,body{margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--linho);color:var(--cafe);font:300 16px/1.6 var(--texto);-webkit-font-smoothing:antialiased;overflow-x:clip;padding-bottom:110px}
+h1,h2,h3{font-family:var(--titulo);font-weight:400;margin:0;line-height:1.1;text-wrap:balance}
+p{margin:0}a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+.rot{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--apoio);font-weight:400}
+.topo{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:22px 0}
+.assina{font-family:var(--titulo);font-size:1.1rem;text-decoration:none}
+
+/* CAPA */
+.capa{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,64px);align-items:center;padding:clamp(18px,4vw,40px) 0 clamp(40px,6vw,72px)}
+.capa .rot{color:var(--caramelo)}
+.para{margin:18px 0 0;font-family:var(--titulo);font-size:clamp(1.2rem,2.6vw,1.6rem);color:var(--apoio)}
+.para b{font-weight:400;color:var(--cafe)}
+.enviada{margin-top:4px;font-size:.88rem;color:var(--apoio)}
+.capa h1{margin:26px 0 14px;font-size:clamp(2.6rem,6.4vw,4.4rem)}
+.capa .apoio{max-width:34rem;color:var(--apoio);font-size:1.05rem}
+.numeros{display:flex;flex-wrap:wrap;margin-top:28px;border-top:1px solid var(--linha);max-width:30rem}
+.numeros div{flex:1 1 0;padding:16px 14px 4px 0}
+.numeros div+div{padding-left:16px;border-left:1px solid var(--linha)}
+.numeros strong{display:block;font-family:var(--titulo);font-weight:400;font-size:clamp(1.6rem,3.4vw,2.1rem);line-height:1.1;color:var(--caramelo)}
+.numeros span{display:block;margin-top:4px;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--apoio)}
+.foto{position:relative;margin:0}
+.foto::before{content:"";position:absolute;inset:0;transform:translate(-14px,-14px);background:var(--bloco)}
+.foto .moldura{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--bloco)}
+.foto img{width:100%;height:100%;object-fit:cover;object-position:50% 0;transform:scale(1.45);transform-origin:70.5% 30%;filter:sepia(.12) saturate(1.05);display:block}
+.recado{margin:0 0 clamp(40px,6vw,64px);padding:20px 24px;border-left:3px solid var(--caramelo);background:var(--papel);font-family:var(--titulo);font-style:italic;font-size:1.15rem;line-height:1.5}
+.recado small{display:block;margin-top:10px;font-family:var(--texto);font-style:normal;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--caramelo)}
+
+/* SEÇÕES */
+.secao{padding:clamp(44px,7vw,80px) 0;border-top:1px solid var(--linha)}
+.cabeca{display:grid;gap:10px;margin-bottom:28px;max-width:44rem}
+.cabeca .rot{color:var(--caramelo)}
+.cabeca h2{font-size:clamp(2rem,4.6vw,3rem)}
+.cabeca h2 em{font-style:normal;color:var(--caramelo)}
+.cabeca p{color:var(--apoio)}
+.grupo{margin-top:30px}
+.grupo h3{font-size:1.4rem;margin-bottom:4px}
+.grupo .dica{font-size:.9rem;color:var(--apoio);margin-bottom:14px}
+.opcoes{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.opcao{position:relative;display:grid;gap:2px;padding:16px 16px 14px;border:1px solid var(--linha);background:var(--card);cursor:pointer;text-align:left;font:inherit;color:inherit;transition:border-color .2s,box-shadow .2s,background .2s}
+.opcao:hover{border-color:var(--caramelo)}
+.opcao:focus-visible{outline:3px solid var(--caramelo);outline-offset:2px}
+.opcao.sel{border-color:var(--cafe);box-shadow:inset 0 0 0 1px var(--cafe);background:#FCFAF7}
+.opcao .q{font-family:var(--titulo);font-size:1.25rem}
+.opcao .v{font-size:1.05rem;font-weight:500}
+.opcao .u{font-size:.78rem;color:var(--apoio)}
+.opcao .marca-sel{position:absolute;top:12px;right:12px;width:18px;height:18px;border-radius:50%;border:1.5px solid var(--linha);background:#fff}
+.opcao.sel .marca-sel{border-color:var(--cafe);background:radial-gradient(circle,var(--cafe) 0 5px,#fff 6px)}
+.indicado{position:absolute;top:-10px;left:12px;padding:2px 9px;background:var(--caramelo);color:#fff;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;font-weight:400}
+.inclui{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;padding:0;list-style:none}
+.inclui li{padding:6px 12px;border:1px solid var(--linha);background:var(--papel);font-size:.85rem}
+.nota{margin-top:12px;font-size:.88rem;color:var(--apoio)}
+
+/* PRO */
+.pros{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.pro{display:grid;align-content:start;gap:10px;padding:26px 24px 22px}
+.pro .nome{font-family:var(--titulo);font-size:1.6rem}
+.pro .preco{font-family:var(--titulo);font-size:2rem;color:var(--caramelo)}
+.pro ul{margin:4px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.pro li{display:flex;gap:8px;font-size:.95rem}
+.pro li::before{content:"";flex:0 0 6px;height:6px;margin-top:.6em;background:var(--caramelo);transform:rotate(45deg)}
+.selo{justify-self:start;padding:3px 10px;background:var(--cafe);color:var(--linho);font-size:.62rem;letter-spacing:.16em;text-transform:uppercase}
+.pro.escuro{background:var(--cafe);color:var(--linho);border-color:var(--cafe)}
+.pro.escuro .preco{color:var(--bloco)}
+.pro.escuro .selo{background:var(--caramelo)}
+.pro.escuro.sel{box-shadow:0 0 0 3px var(--caramelo);background:var(--cafe)}
+.pro.escuro .marca-sel{border-color:#7a6a5c;background:transparent}
+.pro.escuro.sel .marca-sel{border-color:var(--bloco);background:radial-gradient(circle,var(--bloco) 0 5px,transparent 6px)}
+@media (max-width:800px){.pros{grid-template-columns:1fr}}
+
+/* ADICIONAIS */
+.adicionais{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.adic{display:flex;align-items:center;gap:12px;padding:14px 16px;border:1px solid var(--linha);background:var(--card);cursor:pointer}
+.adic:hover{border-color:var(--caramelo)}
+.adic input{width:20px;height:20px;margin:0;accent-color:var(--cafe);flex-shrink:0}
+.adic span{flex:1}
+.adic b{font-weight:500;white-space:nowrap}
+.adic.sel{border-color:var(--cafe);background:#FCFAF7}
+
+/* PROCESSO */
+.passos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;list-style:none;margin:0;padding:0}
+.passo{display:grid;gap:8px;align-content:start}
+.passo .n{display:grid;place-items:center;width:48px;height:48px;border:1px solid var(--caramelo);border-radius:50%;font-family:var(--titulo);color:var(--caramelo)}
+.passo h3{font-size:1.3rem;margin-top:6px}
+.passo p{font-size:.95rem;color:var(--apoio)}
+@media (max-width:800px){.passos{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.passos{grid-template-columns:1fr}}
+
+/* CONDIÇÕES */
+.condicoes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px;margin:0}
+.condicoes div{display:grid;grid-template-columns:120px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--linha)}
+.condicoes dt{font-family:var(--titulo);font-size:1.05rem}
+.condicoes dd{margin:0;color:var(--apoio)}
+.validade{display:inline-block;margin-top:6px;padding:3px 10px;background:var(--papel);border:1px solid var(--linha);color:var(--cafe);font-size:.85rem}
+.validade.expirada{background:#F4DCD6;border-color:#e8c3b9;color:#8a3b2c}
+@media (max-width:700px){.condicoes{grid-template-columns:1fr}.condicoes div{grid-template-columns:1fr;gap:2px}}
+
+/* DESTAQUES */
+.videos{display:grid;grid-template-columns:repeat(3,minmax(0,230px));gap:16px}
+.video{display:grid;gap:10px}
+.video .tela{position:relative;aspect-ratio:9/16;overflow:hidden;background:var(--bloco)}
+.video img,.video iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+.video button{position:absolute;inset:0;display:grid;place-items:center;width:100%;border:0;background:linear-gradient(to top,rgba(30,22,17,.45),rgba(30,22,17,0) 50%);cursor:pointer}
+.video .play{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:rgba(239,233,225,.3);border:1px solid rgba(239,233,225,.7);backdrop-filter:blur(4px)}
+.video .play::before{content:"";margin-left:4px;border-left:13px solid #fff;border-top:8px solid transparent;border-bottom:8px solid transparent}
+.video strong{font-family:var(--titulo);font-weight:400;font-size:1.5rem;color:var(--caramelo);line-height:1}
+.video small{display:block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--apoio)}
+@media (max-width:700px){.videos{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -22px;padding:0 22px;gap:10px;scrollbar-width:none}.videos::-webkit-scrollbar{display:none}.video{flex:0 0 62%;scroll-snap-align:start}}
+
+/* CONTATO */
+.contato{background:var(--cafe);color:var(--linho);padding:clamp(44px,7vw,80px) 0;margin-top:clamp(20px,4vw,40px)}
+.contato .rot{color:var(--bloco)}
+.contato h2{font-size:clamp(2.2rem,5vw,3.4rem);margin:10px 0 8px}
+.contato .onde{margin:0 0 24px;color:var(--bloco);font-size:.95rem}
+.contato h2 em{font-style:normal;color:var(--caramelo)}
+.canais{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;list-style:none;margin:0;padding:0}
+.canais a,.canais span{display:block;padding:14px 16px;border:1px solid #5F5044;color:var(--linho);text-decoration:none;font-size:.95rem}
+.canais a:hover{border-color:var(--caramelo)}
+@media (max-width:900px){.canais{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.canais{grid-template-columns:1fr}}
+.canais a{overflow-wrap:anywhere}
+.canais small{display:block;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--bloco)}
+footer{text-align:center;font-size:.85rem;color:var(--apoio);padding:28px 0 10px}
+
+/* RESUMO FIXO */
+.resumo{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(253,252,250,.97);backdrop-filter:blur(8px);border-top:1px solid var(--linha);box-shadow:0 -8px 24px rgba(59,50,43,.08)}
+.resumo .wrap{display:flex;align-items:center;gap:14px 20px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.resumo .itens{flex:1 1 280px;font-size:.9rem;color:var(--apoio);line-height:1.4}
+.resumo .itens b{font-weight:500;color:var(--cafe)}
+.resumo .total{font-family:var(--titulo);font-size:1.5rem;white-space:nowrap}
+.resumo .total small{display:block;font-family:var(--texto);font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--apoio)}
+.resumo .acoes{display:flex;gap:8px;flex-wrap:wrap}
+.resumo input{height:44px;padding:0 12px;border:1px solid var(--linha);background:#fff;font:inherit;font-size:.95rem;min-width:180px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border:1.5px solid var(--cafe);background:transparent;color:var(--cafe);font:500 .82rem var(--texto);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;text-decoration:none}
+.btn:hover{background:var(--papel)}
+.btn.cheio{background:var(--cafe);color:var(--linho)}
+.btn.cheio:hover{background:var(--caramelo);border-color:var(--caramelo)}
+.btn:disabled{opacity:.5;cursor:wait}
+.aviso-resumo{flex-basis:100%;margin:0;font-size:.85rem;color:#8a3b2c}
+.aviso-resumo.ok{color:#45603b}
+@media (max-width:640px){
+  body{padding-bottom:130px}
+  .capa{grid-template-columns:1fr;gap:34px}
+  .foto{max-width:300px;width:calc(100% - 14px);justify-self:center}
+  .resumo .wrap{gap:6px 10px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+  .resumo .itens{flex-basis:100%;font-size:.8rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .resumo .total{font-size:1.15rem;flex:1}
+  .resumo .total small{font-size:.56rem}
+  .resumo .acoes{margin-left:auto;flex-wrap:nowrap;gap:6px}
+  .resumo .btn{min-height:40px;padding:0 12px;font-size:.7rem;letter-spacing:.08em}
+  .resumo .so-pc{display:none}
+  .resumo input{flex:1 1 100%;min-width:0;height:40px}
+}
+.erro{padding:60px 20px;text-align:center}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* PDF (Imprimir > Salvar como PDF) */
+@page{size:A4;margin:14mm 12mm}
+@media print{
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{background:#fff;padding:0;font-size:11pt}
+  .resumo,.no-pdf,.video button,.video iframe{display:none!important}
+  .wrap{max-width:none;padding:0}
+  .topo{padding-top:0}
+  .capa{grid-template-columns:1.2fr .8fr;padding-top:0}
+  .secao{padding:26px 0;break-inside:auto}
+  .cabeca,.opcao,.pro,.adic,.passo,.condicoes div,.video,.recado,.canais li{break-inside:avoid}
+  .cabeca{break-after:avoid}
+  .pros{grid-template-columns:repeat(3,1fr)}
+  .passos{grid-template-columns:repeat(4,1fr)}
+  .videos{display:grid;grid-template-columns:repeat(3,48mm);margin:0;padding:0}
+  .video{flex:none}
+  .contato{break-before:page;margin-top:0}
+  .opcao:hover,.adic:hover{border-color:var(--linha)}
+  .opcoes{grid-template-columns:repeat(6,1fr);gap:6px}
+  .opcao{padding:10px 10px 8px}
+  .opcao .q{font-size:1.05rem}
+  .marca-sel,.adic input{display:none}
+  .grupo{margin-top:18px;break-inside:avoid}
+  .contato .canais{grid-template-columns:repeat(4,1fr)}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topo"><a class="assina" href="https://crisdallaccua.com">Cris Dall' Accua</a><span class="rot">Proposta comercial</span></div>
+</div>
+<main id="app"><p class="erro">Carregando a proposta…</p></main>
+
+<script src="../js/banco.js"></script>
+<script>
+{
+const B = window.BANCO || null;
+const WHATS = "5551996627564";
+const app = document.getElementById("app");
+const busca = new URLSearchParams(location.search);
+const id = (busca.get("id") || "").replace(/[^a-z0-9-]/gi, "").slice(0, 120);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const reais = v => "R$ " + Math.round(Number(v) || 0).toLocaleString("pt-BR");
+const MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
+const dataDe = (iso) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || "")); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; };
+const dataLonga = (d) => d ? `${d.getDate()} de ${MESES[d.getMonth()]} de ${d.getFullYear()}` : "";
+const dataCurta = (d) => d ? d.toLocaleDateString("pt-BR") : "";
+
+/* Registra que a marca abriu a proposta (aparece no painel, em Propostas).
+   Não conta: link com &previa=1, navegador onde a Cris está logada no painel, e recarregar a mesma aba. */
+function registraAbertura() {
+  try {
+    if (!B || !id || busca.get("previa") === "1" || /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return;
+    if (localStorage.getItem("nao-contar-visita") === "1") return;
+    for (let i = 0; i < localStorage.length; i++) { if (/^sb-.+-auth-token$/.test(localStorage.key(i) || "")) return; }
+    const chave = "proposta-aberta-" + id;
+    if (sessionStorage.getItem(chave)) return;
+    sessionStorage.setItem(chave, "1");
+    fetch(B.url + "/rest/v1/proposta_visitas", { method: "POST", keepalive: true,
+      headers: { apikey: B.chave, "Content-Type": "application/json", Prefer: "return=minimal" }, body: JSON.stringify({ proposta: id }) })
+      .then(() => fetch(B.url + "/functions/v1/aviso-proposta", { method: "POST", keepalive: true,
+        headers: { apikey: B.chave, "Content-Type": "application/json" }, body: JSON.stringify({ tipo: "abertura", proposta: id }) }))
+      .catch(() => {});
+  } catch (e) {}
+}
+
+function monta(V, P) {
+  const precos = Object.assign({}, P.precos || {});
+  const preco = (o) => (precos[o.id] != null ? Number(precos[o.id]) : o.preco);
+  const destaque = String(P.destaque || "");
+  const marca = String(P.marca || "").trim();
+  const envio = dataDe(P.dataEnvio);
+  const dias = Number(V.validadeDias) || 15;
+  const vence = envio ? new Date(envio.getFullYear(), envio.getMonth(), envio.getDate() + dias) : null;
+  const hoje = new Date(); hoje.setHours(0, 0, 0, 0);
+  const expirou = vence && hoje > vence;
+  if (marca) document.title = "Proposta comercial para " + marca + " · Cris Dall' Accua";
+
+  /* catálogo único de tudo que dá para escolher */
+  const principais = [
+    ...V.avulso.map(o => ({ id: o.id, grupo: "avulso", nome: `${o.qtd} ${o.qtd === 1 ? "vídeo" : "vídeos"} (avulso)`, curto: `${o.qtd} ${o.qtd === 1 ? "vídeo" : "vídeos"}`, qtd: o.qtd, preco: preco(o), mensal: false })),
+    ...V.mensal.map(o => ({ id: o.id, grupo: "mensal", nome: `Pacote mensal de ${o.qtd} vídeos`, curto: `${o.qtd} vídeos`, qtd: o.qtd, preco: preco(o), mensal: true })),
+    ...V.pro.map(o => ({ id: o.id, grupo: "pro", nome: `Pacote Pro ${o.id}`, curto: o.id, preco: preco(o), itens: o.itens || [], selo: o.selo || "", mensal: false }))
+  ];
+  const adicionais = V.adicionais.map(a => ({ ...a, preco: preco(a) }));
+  const estado = { principal: principais.some(o => o.id === destaque) ? destaque : "", extras: new Set() };
+  const indicado = (oid) => oid === destaque ? '<span class="indicado">Indicado pra vocês</span>' : "";
+
+  const opcao = (o) => `<button type="button" class="opcao" data-op="${esc(o.id)}" aria-pressed="false">${indicado(o.id)}<span class="marca-sel" aria-hidden="true"></span>
+      <span class="q">${esc(o.curto)}</span><span class="v">${reais(o.preco)}${o.mensal ? "<small style=\"font-weight:300\">/mês</small>" : ""}</span>
+      ${o.qtd > 1 ? `<span class="u">${reais(o.preco / o.qtd)} por vídeo</span>` : `<span class="u">&nbsp;</span>`}</button>`;
+  const pro = (o) => `<button type="button" class="opcao pro${o.selo ? " escuro" : ""}" data-op="${esc(o.id)}" aria-pressed="false">${indicado(o.id)}<span class="marca-sel" aria-hidden="true"></span>
+      ${o.selo ? `<span class="selo">${esc(o.selo)}</span>` : ""}<span class="nome">${esc(o.curto)}</span><span class="preco">${reais(o.preco)}</span>
+      <ul>${o.itens.map(i => `<li>${esc(i)}</li>`).join("")}</ul></button>`;
+
+  app.innerHTML = `
+  <div class="wrap">
+    <section class="capa">
+      <div>
+        <p class="rot">Cristiane Dall' Accua · UGC creator &amp; influencer</p>
+        <p class="para">Proposta comercial${marca ? ` <b>para ${esc(marca)}</b>` : ""}</p>
+        ${envio ? `<p class="enviada">Enviada em ${dataLonga(envio)}</p>` : ""}
+        <h1>Bom gosto que vende.</h1>
+        <p class="apoio">Vídeos naturais, bonitos e pensados para converter, com a sua marca dentro de uma rotina que todo mundo quer ter.</p>
+        <div class="numeros">${(V.numeros || []).map(n => `<div><strong>${esc(n.valor)}</strong><span>${esc(n.rotulo)}</span></div>`).join("")}</div>
+      </div>
+      <figure class="foto"><div class="moldura"><img src="../capa.jpg" alt="Cristiane Dall' Accua sorrindo, de blazer branco" width="900" height="1063"></div></figure>
+    </section>
+    ${P.observacao ? `<blockquote class="recado">${esc(P.observacao)}<small>Um recado da Cris</small></blockquote>` : ""}
+
+    <section class="secao" id="investimento">
+      <div class="cabeca"><span class="rot">Investimento</span><h2>Vídeos <em>UGC</em></h2>
+        <p>Cada vídeo inclui roteiro, gravação, edição e foto de capa. Uso de imagem vitalício no orgânico e por 3 meses em anúncios.</p></div>
+      <p class="no-pdf" style="font-size:.9rem;color:var(--apoio)">Toque no formato que você quer. O resumo aparece embaixo da tela.</p>
+      <div class="grupo"><h3>Contratação avulsa</h3><p class="dica">Para uma campanha pontual.</p>
+        <div class="opcoes">${principais.filter(o => o.grupo === "avulso").map(opcao).join("")}</div></div>
+      <div class="grupo"><h3>Pacote mensal</h3><p class="dica">Recorrência mínima de 3 meses, com calendário de conteúdo e prioridade na agenda.</p>
+        <div class="opcoes">${principais.filter(o => o.grupo === "mensal").map(opcao).join("")}</div></div>
+      <ul class="inclui" aria-label="Em todos os vídeos">${["Roteiro", "Gravação", "Edição", "Foto de capa", "1 rodada de ajuste", "Uso orgânico vitalício", "Ads por 3 meses", "Entrega em alta via Google Drive"].map(t => `<li>${t}</li>`).join("")}</ul>
+    </section>
+
+    <section class="secao" id="pro">
+      <div class="cabeca"><span class="rot">Para anúncios</span><h2>Pacotes <em>Pro</em></h2>
+        <p>Pensados para tráfego pago: mais tempo de uso em anúncios e versões para testar o que vende mais.</p></div>
+      <div class="pros">${principais.filter(o => o.grupo === "pro").map(pro).join("")}</div>
+    </section>
+
+    <section class="secao" id="adicionais">
+      <div class="cabeca"><span class="rot">Para completar</span><h2><em>Adicionais</em></h2></div>
+      <div class="adicionais">${adicionais.map(a => `<label class="adic" data-ad="${esc(a.id)}"><input type="checkbox" value="${esc(a.id)}"><span>${esc(a.nome)}</span><b>${reais(a.preco)}</b></label>`).join("")}</div>
+    </section>
+
+    <section class="secao" id="processo">
+      <div class="cabeca"><span class="rot">Processo</span><h2>Como funciona <em>a parceria</em></h2></div>
+      <ol class="passos">
+        <li class="passo"><span class="n">01</span><h3>Briefing</h3><p>Objetivo, público, tom e referências. Tudo alinhado e com contrato assinado.</p></li>
+        <li class="passo"><span class="n">02</span><h3>Roteiro</h3><p>Escrevo e envio para sua aprovação, ou gravo a partir do roteiro da marca.</p></li>
+        <li class="passo"><span class="n">03</span><h3>Gravação</h3><p>Com o produto em mãos, gravo e edito com cuidado de luz, cenário, áudio e estética.</p></li>
+        <li class="passo"><span class="n">04</span><h3>Entrega</h3><p>Vídeos em alta resolução pelo Google Drive, com foto de capa, no prazo combinado.</p></li>
+      </ol>
+    </section>
+
+    <section class="secao" id="condicoes">
+      <div class="cabeca"><span class="rot">Condições</span><h2>Tudo <em>combinado</em></h2></div>
+      <dl class="condicoes">
+        <div><dt>Prazo</dt><dd>Definido em contrato, contado a partir do recebimento do produto.</dd></div>
+        <div><dt>Ajustes</dt><dd>1 rodada de ajuste inclusa em cada vídeo.</dd></div>
+        <div><dt>Pagamento</dt><dd>50% na aprovação e 50% na entrega, via Pix ou transferência, com nota fiscal.</dd></div>
+        <div><dt>Produto</dt><dd>Enviado pela marca, com frete por conta da marca.</dd></div>
+        <div><dt>Uso de imagem</dt><dd>Orgânico vitalício. Ads por 3 meses (6 meses nos Pacotes Pro), renovável.</dd></div>
+        <div><dt>Validade</dt><dd>Valores válidos por ${dias} dias a partir do envio desta proposta.
+          ${vence ? (expirou ? `<br><span class="validade expirada">Proposta expirada, me chama que eu atualizo.</span>` : `<br><span class="validade">Válida até ${dataCurta(vence)}</span>`) : ""}</dd></div>
+      </dl>
+    </section>
+
+    ${(V.destaques || []).length ? `<section class="secao" id="videos">
+      <div class="cabeca"><span class="rot">Destaques</span><h2>Conteúdos que <em>mais rodaram</em></h2></div>
+      <div class="videos">${V.destaques.map(d => `<div class="video"><div class="tela"><img src="${esc(d.capa)}" alt="Vídeo para ${esc(d.marca)}" loading="lazy">
+        <button type="button" data-yt="${esc(d.youtube)}" aria-label="Assistir ao vídeo para ${esc(d.marca)}"><span class="play" aria-hidden="true"></span></button></div>
+        <div><strong>${esc(d.numero)}</strong><small>${esc(d.rotulo)} · ${esc(d.marca)}</small></div></div>`).join("")}</div>
+    </section>` : ""}
+  </div>
+
+  <section class="contato" id="contato">
+    <div class="wrap">
+      <span class="rot">Contato</span>
+      <h2>Vamos criar <em>juntos?</em></h2>
+      <p class="onde">Porto Alegre · RS</p>
+      <ul class="canais">
+        <li><a href="https://wa.me/${WHATS}" target="_blank" rel="noopener"><small>WhatsApp</small>(51) 99662-7564</a></li>
+        <li><a href="mailto:contatocrisdallaccua@gmail.com"><small>E-mail</small>contatocrisdallaccua@gmail.com</a></li>
+        <li><a href="https://www.instagram.com/crisdallaccua/" target="_blank" rel="noopener"><small>Instagram</small>@crisdallaccua</a></li>
+        <li><a href="https://crisdallaccua.com" target="_blank" rel="noopener"><small>Portfólio</small>crisdallaccua.com</a></li>
+      </ul>
+    </div>
+  </section>
+  <footer class="wrap">Cris Dall' Accua · UGC e Influencer · Porto Alegre, RS</footer>
+
+  <div class="resumo" role="region" aria-label="Resumo da escolha">
+    <div class="wrap">
+      <p class="itens" id="r-itens"></p>
+      <div class="total" id="r-total"></div>
+      ${marca ? "" : `<input id="r-marca" type="text" placeholder="Nome da sua marca" aria-label="Nome da sua marca" autocomplete="organization">`}
+      <div class="acoes"><button class="btn" type="button" id="r-pdf">Baixar<span class="so-pc">&nbsp;em</span>&nbsp;PDF</button><button class="btn cheio" type="button" id="r-fechar">Quero fechar</button></div>
+      <p class="aviso-resumo" id="r-aviso" role="status" hidden></p>
+    </div>
+  </div>`;
+
+  /* escolha */
+  const escolhidos = () => {
+    const p = principais.find(o => o.id === estado.principal);
+    const ex = adicionais.filter(a => estado.extras.has(a.id));
+    const total = (p ? p.preco : 0) + ex.reduce((s, a) => s + a.preco, 0);
+    return { p, ex, total };
+  };
+  const atualiza = () => {
+    app.querySelectorAll("[data-op]").forEach(b => { const on = b.dataset.op === estado.principal; b.classList.toggle("sel", on); b.setAttribute("aria-pressed", on); });
+    app.querySelectorAll("[data-ad]").forEach(l => { const on = estado.extras.has(l.dataset.ad); l.classList.toggle("sel", on); l.querySelector("input").checked = on; });
+    const { p, ex, total } = escolhidos();
+    const itens = document.getElementById("r-itens"), tot = document.getElementById("r-total");
+    if (!p && !ex.length) { itens.innerHTML = "Escolha um formato acima para ver o total estimado."; tot.innerHTML = ""; return; }
+    itens.innerHTML = [p ? `<b>${esc(p.nome)}</b> ${reais(p.preco)}${p.mensal ? "/mês" : ""}` : "", ...ex.map(a => `${esc(a.nome)} ${reais(a.preco)}`)].filter(Boolean).join(" · ");
+    tot.innerHTML = `<small>Total estimado</small>${reais(total)}${p && p.mensal ? "<span style=\"font-size:.9rem\">/mês</span>" : ""}`;
+  };
+  app.querySelectorAll("[data-op]").forEach(b => b.addEventListener("click", () => { estado.principal = estado.principal === b.dataset.op ? "" : b.dataset.op; atualiza(); }));
+  app.querySelectorAll("[data-ad] input").forEach(i => i.addEventListener("change", () => { i.checked ? estado.extras.add(i.value) : estado.extras.delete(i.value); atualiza(); }));
+  atualiza();
+
+  /* vídeos: tocam aqui mesmo */
+  app.querySelectorAll("[data-yt]").forEach(b => b.addEventListener("click", () => {
+    const f = document.createElement("iframe");
+    f.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(b.dataset.yt) + "?autoplay=1&playsinline=1&rel=0";
+    f.allow = "autoplay; encrypted-media; picture-in-picture"; f.allowFullscreen = true; f.title = b.getAttribute("aria-label");
+    b.parentElement.appendChild(f); b.remove();
+  }));
+
+  document.getElementById("r-pdf").addEventListener("click", () => window.print());
+
+  const aviso = document.getElementById("r-aviso");
+  const mostra = (t, ok) => { aviso.textContent = t; aviso.className = "aviso-resumo" + (ok ? " ok" : ""); aviso.hidden = false; };
+  document.getElementById("r-fechar").addEventListener("click", async () => {
+    const { p, ex, total } = escolhidos();
+    if (!p && !ex.length) { mostra("Escolha um formato antes de fechar."); document.getElementById("investimento").scrollIntoView(); return; }
+    const campoMarca = document.getElementById("r-marca");
+    const nomeMarca = marca || (campoMarca ? campoMarca.value.trim() : "");
+    if (!nomeMarca) { mostra("Escreva o nome da sua marca."); campoMarca && campoMarca.focus(); return; }
+    const lista = [p ? `${p.nome} (${reais(p.preco)}${p.mensal ? "/mês" : ""})` : "", ...ex.map(a => `${a.nome} (${reais(a.preco)})`)].filter(Boolean);
+    const texto = `Olá, Cris! Sou da ${nomeMarca} e quero fechar: ${lista.join(" + ")} (total estimado ${reais(total)}${p && p.mensal ? " por mês" : ""}).`;
+    /* abre o WhatsApp já, para o navegador não bloquear */
+    window.open("https://wa.me/" + WHATS + "?text=" + encodeURIComponent(texto), "_blank", "noopener");
+    mostra("Abri o WhatsApp com a mensagem pronta. É só tocar em enviar por lá.", true);
+    if (!B) return;
+    const corpo = { proposta: id || "geral", marca: nomeMarca.slice(0, 120), total, mensal: !!(p && p.mensal),
+      itens: [...(p ? [{ id: p.id, nome: p.nome, preco: p.preco, mensal: p.mensal }] : []), ...ex.map(a => ({ id: a.id, nome: a.nome, preco: a.preco }))] };
+    try {
+      await fetch(B.url + "/rest/v1/proposta_respostas", { method: "POST", keepalive: true,
+        headers: { apikey: B.chave, "Content-Type": "application/json", Prefer: "return=minimal" }, body: JSON.stringify(corpo) });
+      fetch(B.url + "/functions/v1/aviso-proposta", { method: "POST", keepalive: true,
+        headers: { apikey: B.chave, "Content-Type": "application/json" }, body: JSON.stringify({ tipo: "fechar", ...corpo }) }).catch(() => {});
+    } catch (e) {}
+  });
+}
+
+Promise.all([
+  fetch("valores.json", { cache: "no-store" }).then(r => { if (!r.ok) throw 0; return r.json(); }),
+  id ? fetch("p/" + id + ".json", { cache: "no-store" }).then(r => { if (!r.ok) throw 1; return r.json(); }) : Promise.resolve({})
+]).then(([V, P]) => { monta(V, P); if (id) registraAbertura(); })
+  .catch((e) => { app.innerHTML = `<p class="erro">${e === 1 ? "Não encontrei esta proposta. Confira o link que você recebeu." : "Não consegui carregar a proposta agora. Tente de novo em instantes."}</p>`; });
+}
+</script>
+</body>
+</html>
