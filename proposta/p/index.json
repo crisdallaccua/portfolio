@@ -1,0 +1,6 @@
+{
+  "sobre": "Lista das propostas para o painel. A cada proposta nova em proposta/p/<id>.json, acrescente uma linha aqui. Se esquecer, o painel encontra o arquivo mesmo assim pela lista do GitHub.",
+  "propostas": [
+    { "id": "exemplo", "criado": "2026-12-03" }
+  ]
+}
