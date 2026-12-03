@@ -452,6 +452,7 @@ dialog.tela-cheia iframe{display:block;width:100%;height:70vh;border:0}
     <a href="#calendario" data-aba="calendario"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Calendário</a>
     <a href="#campanhas" data-aba="campanhas"><svg class="ic" viewBox="0 0 24 24"><path d="M4 10v4a1 1 0 0 0 1 1h2l5 4V5L7 9H5a1 1 0 0 0-1 1z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg>Campanhas</a>
     <a href="#roteiros" data-aba="roteiros"><svg class="ic" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 12h6M10 16h6"/></svg>Roteiros</a>
+    <a href="#propostas" data-aba="propostas"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16v12H4z"/><path d="M9 7V5h6v2M4 12h16M12 11v3"/></svg>Propostas</a>
     <a href="#checklist" data-aba="checklist"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 12l3 3 5-6"/></svg>Checklist</a>
   </nav>
   <div class="menu-pe">
@@ -475,6 +476,7 @@ dialog.tela-cheia iframe{display:block;width:100%;height:70vh;border:0}
   <section id="aba-calendario" data-aba="calendario" hidden></section>
   <section id="aba-campanhas" data-aba="campanhas" hidden></section>
   <section id="aba-roteiros" data-aba="roteiros" hidden></section>
+  <section id="aba-propostas" data-aba="propostas" hidden></section>
   <section id="aba-checklist" data-aba="checklist" hidden></section>
 </main>
 
@@ -576,11 +578,13 @@ const CAMPOS = {
   email_envios: ["email", "assunto", "status", "erro", "resend_id"],
   email_optout: ["email"],
   roteiro_respostas: ["roteiro", "decisao", "cenas"],
-  roteiro_visitas: ["roteiro"]
+  roteiro_visitas: ["roteiro"],
+  proposta_visitas: ["proposta"],
+  proposta_respostas: ["proposta", "itens", "total"]
 };
-const NOME_TABELA = { videos: "vídeos", marcas: "marcas", calendario: "calendário", campanhas: "campanhas", marcados: "marcados (checklist)", visitas: "visitas", email_envios: "registro de envios (disparo.sql)", email_optout: "descadastro (disparo.sql)", roteiro_respostas: "respostas dos roteiros", roteiro_visitas: "aberturas dos roteiros (roteiro.sql)" };
-const dados = { videos: [], marcas: [], calendario: [], campanhas: [], marcados: new Map(), visitas: [], email_envios: [], email_optout: [], roteiro_respostas: [], roteiro_visitas: [] };
-const funciona = { videos: true, marcas: true, calendario: true, campanhas: true, marcados: true, visitas: true, email_envios: true, email_optout: true, roteiro_respostas: true, roteiro_visitas: true };
+const NOME_TABELA = { videos: "vídeos", marcas: "marcas", calendario: "calendário", campanhas: "campanhas", marcados: "marcados (checklist)", visitas: "visitas", email_envios: "registro de envios (disparo.sql)", email_optout: "descadastro (disparo.sql)", roteiro_respostas: "respostas dos roteiros", roteiro_visitas: "aberturas dos roteiros (roteiro.sql)", proposta_visitas: "aberturas das propostas (proposta.sql)", proposta_respostas: "escolhas das propostas (proposta.sql)" };
+const dados = { videos: [], marcas: [], calendario: [], campanhas: [], marcados: new Map(), visitas: [], email_envios: [], email_optout: [], roteiro_respostas: [], roteiro_visitas: [], proposta_visitas: [], proposta_respostas: [] };
+const funciona = { videos: true, marcas: true, calendario: true, campanhas: true, marcados: true, visitas: true, email_envios: true, email_optout: true, roteiro_respostas: true, roteiro_visitas: true, proposta_visitas: true, proposta_respostas: true };
 const avisos = new Map();
 
 function avisa(chave, texto) { avisos.set(chave, texto); mostraAvisos(); }
@@ -630,7 +634,7 @@ async function carrega(tabela, ajusta) {
 
 async function carregaTudo() {
   const desde = new Date(); desde.setHours(0, 0, 0, 0); desde.setDate(desde.getDate() - 13);
-  const [v, m, c, k, mk, vi, ev, oo, rr, rv] = await Promise.all([
+  const [v, m, c, k, mk, vi, ev, oo, rr, rv, pv, pr] = await Promise.all([
     carrega("videos", q => q.order("ordem", { ascending: true })),
     carrega("marcas", q => q.order("criado_em", { ascending: false })),
     carrega("calendario", q => q.order("data", { ascending: true })),
@@ -640,8 +644,11 @@ async function carregaTudo() {
     carrega("email_envios", q => q.order("criado_em", { ascending: false }).limit(5000)),
     carrega("email_optout"),
     carrega("roteiro_respostas", q => q.order("criado_em", { ascending: true }).limit(5000)),
-    carrega("roteiro_visitas", q => q.order("criado_em", { ascending: true }).limit(10000))
+    carrega("roteiro_visitas", q => q.order("criado_em", { ascending: true }).limit(10000)),
+    carrega("proposta_visitas", q => q.order("criado_em", { ascending: true }).limit(10000)),
+    carrega("proposta_respostas", q => q.order("criado_em", { ascending: true }).limit(5000))
   ]);
+  dados.proposta_visitas = pv; dados.proposta_respostas = pr;
   dados.email_envios = ev; dados.email_optout = oo; dados.roteiro_respostas = rr; dados.roteiro_visitas = rv;
   dados.videos = v; dados.marcas = m; dados.calendario = c; dados.campanhas = k; dados.visitas = vi;
   dados.marcados = new Map(mk.filter(r => r.marcado !== false).map(r => [r.chave, true]));
@@ -743,7 +750,7 @@ const pilulaExemplo = (r) => r && r.exemplo ? ' <span class="pilula p-exemplo">e
 /* =====================================================================
    5. NAVEGAÇÃO ENTRE AS ABAS
    ===================================================================== */
-const ABAS = { portfolio: "Portfólio", marcas: "Marcas", prospeccao: "Prospecção", calendario: "Calendário", campanhas: "Campanhas", roteiros: "Roteiros", checklist: "Checklist do portfólio" };
+const ABAS = { portfolio: "Portfólio", marcas: "Marcas", prospeccao: "Prospecção", calendario: "Calendário", campanhas: "Campanhas", roteiros: "Roteiros", propostas: "Propostas", checklist: "Checklist do portfólio" };
 let abaAtual = "portfolio";
 
 function vaiPara(aba) {
@@ -756,6 +763,7 @@ function vaiPara(aba) {
   fechaMenu();
   desenhaAba(aba);
   if (typeof novidadesRoteirosNoMenu === "function") novidadesRoteirosNoMenu();
+  if (typeof novidadesPropostasNoMenu === "function") novidadesPropostasNoMenu();
 }
 let carregado = false;
 function desenhaAba(aba) {
@@ -786,6 +794,8 @@ async function iniciaPainel() {
   ligaVigiaLeads();
   novidadesRoteirosNoMenu();
   setInterval(buscaRoteiros, 30000);
+  novidadesPropostasNoMenu();
+  setInterval(buscaPropostas, 30000);
 }
 
 /* =====================================================================
@@ -2281,6 +2291,149 @@ function detalheRoteiro(it) {
     detalheRoteiro(it);
     if (abaAtual === "roteiros") { const c = $("#aba-roteiros"); DESENHA.roteiros(c); }
   }));
+}
+
+/* =====================================================================
+   9d. ABA PROPOSTAS
+   Lista sozinha os links de proposta/p/<id>.json: lê o índice proposta/p/index.json
+   e, para não perder nenhum, também a pasta pelo GitHub. Aberturas vêm de
+   proposta_visitas e as escolhas ("Quero fechar") de proposta_respostas.
+   ===================================================================== */
+const SITE_PROPOSTA = "https://crisdallaccua.com/proposta/?id=";
+const catPropostas = { estado: "nada", itens: [], validadeDias: 15, aviso: "" };
+const ppVistoAte = () => { try { return localStorage.getItem("propostas-vistas-ate") || ""; } catch (e) { return ""; } };
+const ppGravaVisto = (t) => { try { localStorage.setItem("propostas-vistas-ate", t); } catch (e) {} };
+const reaisInteiro = (v) => "R$ " + Math.round(Number(v) || 0).toLocaleString("pt-BR");
+
+async function carregaPropostas() {
+  catPropostas.estado = "carregando";
+  const porId = new Map(); let falhas = 0;
+  try { const r = await fetch("../proposta/valores.json?x=" + Date.now(), { cache: "no-store" }); if (r.ok) catPropostas.validadeDias = Number((await r.json()).validadeDias) || 15; } catch (e) {}
+  try {
+    const r = await fetch("../proposta/p/index.json?x=" + Date.now(), { cache: "no-store" });
+    if (r.ok) ((await r.json()).propostas || []).forEach(x => x && x.id && porId.set(x.id, { id: x.id, criado: x.criado || "" }));
+  } catch (e) { falhas++; }
+  try {
+    const r = await fetch("https://api.github.com/repos/crisdallaccua/portfolio/contents/proposta/p", { cache: "no-store" });
+    if (r.ok) (await r.json()).forEach(a => { const m = /^(.+)\.json$/.exec(a.name || ""); if (m && m[1] !== "index" && !porId.has(m[1])) porId.set(m[1], { id: m[1], criado: "" }); });
+  } catch (e) { falhas++; }
+  [...dados.proposta_visitas, ...dados.proposta_respostas].forEach(x => { if (x.proposta && x.proposta !== "geral" && !porId.has(x.proposta)) porId.set(x.proposta, { id: x.proposta, criado: "" }); });
+  catPropostas.itens = await Promise.all([...porId.values()].map(async (it) => {
+    try {
+      const r = await fetch("../proposta/p/" + encodeURIComponent(it.id) + ".json", { cache: "no-store" });
+      if (!r.ok) throw 0;
+      const j = await r.json();
+      return { ...it, existe: true, marca: j.marca || it.id, contato: j.contato || "", dataEnvio: j.dataEnvio || "" };
+    } catch (e) { return { ...it, existe: false, marca: it.id, contato: "", dataEnvio: "" }; }
+  }));
+  catPropostas.aviso = falhas === 2 ? "Não consegui ler a lista de propostas agora. Confira a internet." : "";
+  catPropostas.estado = "pronto";
+}
+function situacaoProposta(it) {
+  const vis = dados.proposta_visitas.filter(v => v.proposta === it.id);
+  const resp = dados.proposta_respostas.filter(r => r.proposta === it.id);
+  const ultima = resp[resp.length - 1] || null;
+  let validade = "", validadeCls = "", diasRest = null;
+  if (it.dataEnvio) {
+    const env = dataDeISO(it.dataEnvio); const vence = new Date(env.getFullYear(), env.getMonth(), env.getDate() + catPropostas.validadeDias);
+    diasRest = Math.round((vence - dataDeISO(hojeISO())) / 86400000);
+    if (diasRest < 0) { validade = "Expirada"; validadeCls = "rt-revisao"; }
+    else if (diasRest === 0) { validade = "Vence hoje"; validadeCls = "rt-aguardando"; }
+    else { validade = diasRest === 1 ? "1 dia" : diasRest + " dias"; validadeCls = diasRest <= 3 ? "rt-aguardando" : "rt-aprovado"; }
+  }
+  const ate = ppVistoAte();
+  const novo = [...vis, ...resp].some(x => x.criado_em && (!ate || x.criado_em > ate));
+  const recente = [it.dataEnvio, it.criado, ...resp.map(r => r.criado_em), ...vis.map(v => v.criado_em)].filter(Boolean).sort().pop() || "";
+  return { vis, resp, ultima, validade, validadeCls, diasRest, novo, recente };
+}
+const resumoEscolha = (r) => (Array.isArray(r.itens) ? r.itens : []).map(i => i.nome).filter(Boolean).join(" + ");
+function novidadesPropostas() {
+  const ate = ppVistoAte();
+  return [...dados.proposta_visitas, ...dados.proposta_respostas].filter(x => x.criado_em && (!ate || x.criado_em > ate)).length;
+}
+function novidadesPropostasNoMenu() {
+  const n = novidadesPropostas();
+  const a = document.querySelector('.menu nav a[data-aba="propostas"]'); if (!a) return;
+  let b = a.querySelector(".conta-novo");
+  if (!n || abaAtual === "propostas") { if (b) b.remove(); return; }
+  if (!b) { b = document.createElement("span"); b.className = "conta-novo"; a.appendChild(b); }
+  b.textContent = n; b.title = n === 1 ? "1 novidade nas propostas" : n + " novidades nas propostas";
+}
+async function buscaPropostas() {
+  if (document.hidden || !funciona.proposta_visitas) return;
+  const antes = dados.proposta_visitas.length + dados.proposta_respostas.length;
+  const [pv, pr] = await Promise.all([
+    carrega("proposta_visitas", q => q.order("criado_em", { ascending: true }).limit(10000)),
+    carrega("proposta_respostas", q => q.order("criado_em", { ascending: true }).limit(5000))
+  ]);
+  dados.proposta_visitas = pv; dados.proposta_respostas = pr;
+  if (pv.length + pr.length !== antes) {
+    if (abaAtual === "propostas" && !janela.open) desenhaAba("propostas");
+    novidadesPropostasNoMenu();
+  }
+}
+
+DESENHA.propostas = function (caixa) {
+  if (catPropostas.estado === "nada") {
+    caixa.innerHTML = '<div class="carregando">Buscando as suas propostas...</div>';
+    carregaPropostas().then(() => { if (abaAtual === "propostas") desenhaAba("propostas"); });
+    return;
+  }
+  if (catPropostas.estado === "carregando") { caixa.innerHTML = '<div class="carregando">Buscando as suas propostas...</div>'; return; }
+  const ate = ppVistoAte();
+  const linhas = catPropostas.itens.map(it => ({ it, s: situacaoProposta(it) })).sort((a, b) => String(b.s.recente).localeCompare(String(a.s.recente)));
+  const geral = dados.proposta_respostas.filter(r => r.proposta === "geral");
+  caixa.innerHTML = `
+    ${!funciona.proposta_visitas || !funciona.proposta_respostas ? '<div class="pr-alerta" style="margin:0 0 12px">Falta criar as tabelas das propostas no banco. Rode o arquivo proposta.sql no SQL Editor do Supabase.</div>' : ""}
+    ${catPropostas.aviso ? `<div class="pr-alerta erro" style="margin:0 0 12px">${esc(catPropostas.aviso)}</div>` : ""}
+    <div class="barra-ferr">
+      <a class="btn" href="https://crisdallaccua.com/proposta/?previa=1" target="_blank" rel="noopener">Ver a proposta geral</a>
+      <span class="esp"></span>
+      <button class="btn" type="button" id="pp-atualiza">Atualizar lista</button>
+    </div>
+    <div class="tabela-caixa"><table class="rt-tabela"><thead><tr><th>Marca</th><th>Enviada em</th><th>Marca abriu</th><th>Escolha da marca</th><th>Validade</th><th></th></tr></thead><tbody>${
+      linhas.length ? linhas.map(({ it, s }) => {
+        const prim = s.vis[0];
+        return `<tr class="clicavel${s.novo ? " rt-novo" : ""}" data-pp="${esc(it.id)}">
+          <td data-rot="Marca"><span class="rt-marca">${esc(it.marca)}</span>${s.novo ? ' <span class="pilula p-novo">novo</span>' : ""}<span class="sub">${esc(it.contato || "")}${it.existe ? "" : " (arquivo não encontrado)"}</span></td>
+          <td data-rot="Enviada em" style="white-space:nowrap">${it.dataEnvio ? esc(dataLonga(it.dataEnvio)) : "-"}</td>
+          <td data-rot="Marca abriu" style="white-space:nowrap">${prim ? esc(quandoCurto(prim.criado_em)) + (s.vis.length > 1 ? `<span class="sub">aberto ${s.vis.length}x</span>` : "") : '<span style="color:var(--suave)">Ainda não abriu</span>'}</td>
+          <td data-rot="Escolha da marca">${s.ultima ? `<span style="font-weight:400">${esc(resumoEscolha(s.ultima))}</span><span class="sub">${esc(reaisInteiro(s.ultima.total))}${s.ultima.mensal ? "/mês" : ""} · ${esc(quandoCurto(s.ultima.criado_em))}</span>` : '<span style="color:var(--suave)">-</span>'}</td>
+          <td data-rot="Validade">${s.validade ? `<span class="rt-st ${s.validadeCls}">${esc(s.validade)}</span>` : '<span style="color:var(--suave)">-</span>'}</td>
+          <td class="rt-acoes"><button class="btn" type="button" data-copia-pp="${esc(it.id)}">${ICONE.copiar}Copiar link</button> <a class="btn" href="${SITE_PROPOSTA + encodeURIComponent(it.id)}&previa=1" target="_blank" rel="noopener">Abrir</a></td>
+        </tr>`;
+      }).join("") : '<tr><td colspan="6"><p class="vazio">Nenhuma proposta ainda. Quando um arquivo novo for criado em proposta/p/, ele aparece aqui sozinho.</p></td></tr>'
+    }</tbody></table></div>
+    ${geral.length ? `<div class="cartao" style="margin-top:16px"><h3>Pedidos pela proposta geral (sem link de marca)</h3><ul class="lista-dia">${geral.slice(-10).reverse().map(r => `<li><div class="txt">${esc(r.marca || "Sem nome")}: ${esc(resumoEscolha(r))}<span>${esc(reaisInteiro(r.total))}${r.mensal ? "/mês" : ""} · ${esc(quandoCurto(r.criado_em))}</span></div></li>`).join("")}</ul></div>` : ""}
+    <p style="font-size:12px;color:var(--suave);margin:8px 2px 0">O botão Abrir abre a sua prévia, que não conta como abertura da marca. Clique na linha para ver tudo o que a marca fez.</p>`;
+
+  $("#pp-atualiza").addEventListener("click", async () => { catPropostas.estado = "carregando"; desenhaAba("propostas"); await Promise.all([carregaPropostas(), buscaPropostas()]); desenhaAba("propostas"); });
+  const tb = $("tbody", caixa);
+  tb.addEventListener("click", async (e) => {
+    const cp = e.target.closest("[data-copia-pp]");
+    if (cp) { e.stopPropagation(); try { await navigator.clipboard.writeText(SITE_PROPOSTA + cp.dataset.copiaPp); toast("Link copiado."); } catch (x) { toast("Não consegui copiar.", true); } return; }
+    if (e.target.closest("a")) return;
+    const tr = e.target.closest("tr[data-pp]"); if (!tr) return;
+    const it = catPropostas.itens.find(x => x.id === tr.dataset.pp); if (it) detalheProposta(it);
+  });
+  const tudo = [...dados.proposta_visitas, ...dados.proposta_respostas].map(x => x.criado_em).filter(Boolean).sort();
+  if (tudo.length && tudo[tudo.length - 1] > ate) setTimeout(() => ppGravaVisto(tudo[tudo.length - 1]), 1500);
+  novidadesPropostasNoMenu();
+};
+
+function detalheProposta(it) {
+  const s = situacaoProposta(it);
+  abreJanela(`Proposta · ${it.marca}`, `<div class="rt-det">
+    <p style="margin:0 0 12px;font-size:13px;color:var(--suave);word-break:break-all">${esc(SITE_PROPOSTA + it.id)}</p>
+    <h4>O que a marca escolheu</h4>
+    ${s.resp.length ? s.resp.slice().reverse().map(r => `<div class="rt-bloco"><div class="rt-bloco-cab"><strong style="font-weight:400">${esc(reaisInteiro(r.total))}${r.mensal ? "/mês" : ""}</strong><span class="sub" style="display:inline">${esc(quandoCurto(r.criado_em))}</span></div>
+      <ul class="rt-aberturas" style="margin-top:6px">${(Array.isArray(r.itens) ? r.itens : []).map(i => `<li>${esc(i.nome || "")} · ${esc(reaisInteiro(i.preco))}${i.mensal ? "/mês" : ""}</li>`).join("")}</ul></div>`).join("") : '<p class="vazio" style="text-align:left;padding:4px 0">A marca ainda não clicou em Quero fechar.</p>'}
+    <h4>Quando a marca abriu</h4>
+    ${s.vis.length ? `<ol class="rt-aberturas">${s.vis.slice(-20).reverse().map(v => `<li>${esc(quandoCurto(v.criado_em))}</li>`).join("")}</ol>` : '<p class="vazio" style="text-align:left;padding:4px 0">Ainda não abriu.</p>'}
+    <h4>Validade</h4><p style="margin:0">${it.dataEnvio ? `Enviada em ${esc(dataLonga(it.dataEnvio))}. ${s.diasRest < 0 ? "Expirou." : s.diasRest === 0 ? "Vence hoje." : "Faltam " + s.validade + "."}` : "Sem data de envio no arquivo."}</p>
+  </div>`, `<button class="btn" type="button" id="pp-copiar">${ICONE.copiar}Copiar link</button><span class="esp"></span><a class="btn" href="${SITE_PROPOSTA + encodeURIComponent(it.id)}&previa=1" target="_blank" rel="noopener">Abrir prévia</a><button class="btn btn--forte" type="button" data-fecha3>Fechar</button>`, true);
+  $("[data-fecha3]", janela).addEventListener("click", () => janela.close());
+  $("#pp-copiar").addEventListener("click", async () => { try { await navigator.clipboard.writeText(SITE_PROPOSTA + it.id); toast("Link copiado."); } catch (x) { toast("Não consegui copiar.", true); } });
 }
 
 /* =====================================================================
