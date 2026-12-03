@@ -3,7 +3,7 @@
   "campanha": "Lançamento: manta Básica terracota e almofadas Paris",
   "titulo": "O sofá que ganhou personalidade",
   "objetivo": "Mostrar a transformação de um cantinho da sala com o lançamento da Feito no Tear, a manta Básica terracota e as almofadas em tons terrosos, para quem assiste imaginar o kit no próprio sofá e ver como montar a composição em casa.",
-  "formato": "Vídeo vertical para anúncio · cerca de 38 s",
+  "formato": "Vídeo vertical para anúncio · cerca de 39 s",
   "creator": "Cris Dall' Accua",
   "imagem": {
     "src": "https://crisdallaccua.com/roteiro/img/feitonotear-lancamento.jpg",
@@ -37,46 +37,39 @@
   },
   "cenas": [
     {
-      "fala": "O gancho que vocês escolherem lá em cima.",
+      "fala": "Meu sofá parecia de sala de espera.",
       "visual": "Plano aberto do sofá como ele fica no dia a dia, arrumado e sem o kit. O kit fica dobrado no canto do quadro, fora do sofá.",
-      "tela": "o texto do gancho escolhido",
       "tempo": "0 a 2 s"
     },
     {
       "fala": "Tava sem personalidade, sabe? Parecia que faltava alguma coisa.",
       "visual": "Continuo no mesmo plano do antes, olhando pro sofá.",
-      "tela": "faltava alguma coisa",
       "tempo": "2 a 5 s"
     },
     {
       "fala": "E faltava: quatro peças.",
       "visual": "Tela dividida por uns 2 s: o antes em cima e o depois embaixo, no mesmo enquadramento. Volta o antes e eu pego o kit no canto.",
-      "tela": "4 peças",
-      "tempo": "5 a 8 s"
+      "tempo": "5 a 7 s"
     },
     {
-      "fala": "Primeiro a manta Básica, caindo na frente, com as franjas à mostra. Atrás, a almofada lisa. Do lado, a Paris. E na frente, a baguete Paris, com os pingentes.",
+      "fala": "Primeiro a manta terracota, caindo na frente com as franjas à mostra. Atrás, a almofada lisa no mesmo tom. Do lado, a que tem textura. E na frente, a baguete com os pingentes.",
       "visual": "Monto na ordem: a manta Básica terracota com uma parte caindo pela frente do assento e as franjas visíveis, a almofada Básica terracota no encosto, a almofada Paris ao lado e a baguete Paris na frente das duas. Close: passo a mão sobre a trama da manta.",
-      "tela": "manta Básica · almofada Básica · Paris · baguete Paris",
-      "tempo": "8 a 17 s"
+      "tempo": "7 a 18 s"
     },
     {
-      "fala": "Faixas em terracota, ferrugem e café com leite. E a Paris é tecida em tear manual.",
-      "visual": "Close das peças Paris juntas no quadro, mostrando as faixas, as texturas e os pingentes da baguete, com o contraste da almofada lisa ao lado.",
-      "tela": "terracota · ferrugem · café com leite",
-      "tempo": "17 a 21 s"
+      "fala": "E essas duas aqui são tecidas em tear manual, no Sul de Minas. Não é peça que todo mundo tem em casa.",
+      "visual": "Close das peças Paris juntas no quadro, mostrando as faixas, as texturas e os pingentes da baguete, valorizando a combinação de terracota, ferrugem e café com leite.",
+      "tempo": "18 a 24 s"
     },
     {
       "fala": "É o mesmo sofá, só que agora com personalidade.",
       "visual": "1 s de silêncio e corte direto do sofá de antes para o sofá pronto, no mesmo enquadramento e com a mesma luz. O resultado fica parado na tela.",
-      "tela": "mesmo sofá",
-      "tempo": "21 a 25 s"
+      "tempo": "24 a 28 s"
     },
     {
-      "fala": "O que eu mais gostei foi o terracota liso com as faixas. A sala ganhou a cor que faltava, ganhou o toque que faltava. Esse lançamento tá no site da Feito no Tear. Use o cupom BEMVINDO10 e deixe o seu sofá com cara de casa.",
+      "fala": "Quando eu vi pronta, a sala nem parecia a mesma. Quer deixar a sua sala assim também? Use o cupom BEMVINDO10 no site da Feito no Tear e ganhe 10% na primeira compra.",
       "visual": "Sento no sofá pronto com uma xícara de chá nas mãos, me acomodo na manta e aproveito o cantinho.",
-      "tela": "feitonotear.com.br · cupom BEMVINDO10 · 10% OFF na 1ª compra",
-      "tempo": "25 a 39 s"
+      "tempo": "28 a 39 s"
     }
   ],
   "naoPodeFaltar": [
@@ -87,17 +80,14 @@
     "Dois closes durante a montagem: a mão na trama da manta e as faixas, texturas e pingentes das peças Paris.",
     "A combinação de terracota, ferrugem e café com leite valorizada nos closes.",
     "Corte direto do antes para o depois, com o resultado parado na tela por alguns segundos.",
-    "Fechamento com o que eu mais gostei na composição e o convite para conhecer o lançamento na Feito no Tear."
+    "Fechamento contando como a sala ficou e o convite para conhecer o lançamento na Feito no Tear, com o cupom."
   ],
   "gravacao": [
     "Celular apoiado no mesmo lugar e com a mesma luz no plano aberto do antes e do depois.",
     "Depois do plano aberto, aproximo a câmera para refazer os gestos de ajeitar a manta e a baguete.",
     "A tela dividida da cena 3 usa os mesmos planos do antes e do depois, montada na edição.",
     "Luz natural para valorizar as cores e a textura das peças.",
-    "Composição final seguindo a foto de referência enviada pela marca."
-  ],
-  "ganchos": [
-    "Meu sofá parecia de sala de espera.",
-    "Ninguém tinha vontade de sentar nesse sofá."
+    "Composição final seguindo a foto de referência enviada pela marca.",
+    "Sem textos na tela: o vídeo vai só com a fala legendada."
   ]
 }
