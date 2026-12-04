@@ -2,8 +2,8 @@
   "marca": "Korban Professional",
   "campanha": "Lançamento · Perfect Use",
   "titulo": "Não precisa parar",
-  "objetivo": "Mostrar, como dica de amiga, que quem usa secador e babyliss todo dia não precisa largar a rotina: basta uma proteção térmica que também trata. O Perfect Use entra como essa solução, com um teste real em metade do cabelo.",
-  "formato": "Vídeo vertical · cerca de 40 s",
+  "objetivo": "Mostrar, como dica de amiga, que quem usa secador e babyliss todo dia não precisa largar a rotina: basta uma proteção térmica que também trata. O Perfect Use entra como essa solução, com o resultado mostrado no próprio cabelo.",
+  "formato": "Vídeo vertical em voz em off · cerca de 38 s",
   "creator": "Cris Dall' Accua",
   "imagem": {
     "src": "https://images.tcdn.com.br/img/img_prod/1301304/perfect_use_fluido_reconstrutor_250ml_1_20261118175420_0ab8d3ec346b.png",
@@ -11,7 +11,7 @@
   },
   "gancho": "O que é pior: o frizz ou a ponta seca?",
   "clima": {
-    "texto": "Luz natural, bancada clara e o frasco rosa sempre à vista. Cortes curtos, closes das pontas contra a luz e um clima de conversa entre amigas, leve e sem cara de anúncio.",
+    "texto": "Luz natural, bancada clara, cortes curtos e closes do cabelo contra a luz. O vídeo todo é em voz em off, num clima de conversa entre amigas, leve e sem cara de anúncio.",
     "imagem": {
       "src": "https://images.tcdn.com.br/img/img_prod/1301304/perfect_use_fluido_reconstrutor_250ml_1_20261118175420_0ab8d3ec346b.png",
       "alt": "Frasco rosa do Perfect Use",
@@ -21,7 +21,7 @@
       {
         "nome": "Rosa Perfect Use",
         "cor": "#F4C6D6",
-        "texto": "O frasco em todas as cenas"
+        "texto": "O frasco nas cenas do produto"
       },
       {
         "nome": "Magenta Korban",
@@ -38,53 +38,51 @@
   "cenas": [
     {
       "fala": "O que é pior: o frizz ou a ponta seca?",
-      "visual": "Falo perto da câmera segurando a ponta da mecha arrepiada. O frasco do Perfect Use fica na bancada, à vista.",
-      "tela": "frizz ou ponta seca?",
+      "visual": "Mostro o frizz com a mão e depois pego a ponta da mecha, bem de perto.",
       "tempo": "0 a 3 s"
     },
     {
       "fala": "Aqui são os dois, porque secador e babyliss é todo dia.",
-      "visual": "Dois cortes rápidos: o secador de lado e o babyliss de perto, com o frasco no canto.",
-      "tela": "secador e babyliss todo dia",
+      "visual": "Dois cortes rápidos: eu usando o secador, de lado, e o babyliss, de perto.",
       "tempo": "3 a 7 s"
     },
     {
-      "fala": "A boa notícia é que a gente não precisa parar. Só precisa de uma proteção térmica que também trata.",
-      "visual": "Volto a falar de frente pra câmera, mais leve.",
-      "tela": "não precisa parar",
-      "tempo": "7 a 13 s"
+      "fala": "A boa notícia é que a gente não precisa parar.",
+      "visual": "Meu rosto de perto, com cara de aliviada.",
+      "tempo": "7 a 10 s"
+    },
+    {
+      "fala": "Só precisa de uma proteção térmica que também trata.",
+      "visual": "Entro no quadro com a caixinha e o frasco do Perfect Use.",
+      "tempo": "10 a 13 s"
     },
     {
       "fala": "Por isso eu passei a usar o Perfect Use, da Korban: um fluido reparador com rosa mosqueta e ácido hialurônico, que controla o frizz e reduz o ressecamento das pontas.",
-      "visual": "Trago o frasco perto da câmera com o rótulo legível e borrifo no comprimento, de perto.",
-      "tela": "proteção térmica + tratamento",
+      "visual": "Trago o frasco perto da câmera, com o rótulo legível, e depois borrifo no comprimento, de perto.",
       "tempo": "13 a 22 s"
     },
     {
-      "fala": "Pra tirar a prova, passei só deste lado e sequei tudo igual. Aqui, frizz e ponta seca. Aqui, alinhado, com brilho e macio.",
-      "visual": "Mostro as duas metades do cabelo lado a lado, contra a luz, e aponto cada lado no \"aqui\". Depois, close das pontas de cada lado.",
-      "tela": "só um lado com Perfect Use",
+      "fala": "Na hora de passar, o fio já fica macio, e o cheirinho é maravilhoso. Depois de secar, ficou assim: alinhado, com brilho e bem menos frizz.",
+      "visual": "Passo a mão no cabelo e cheiro a mecha. Depois, o cabelo seco inteiro contra a luz, girando devagar.",
       "tempo": "22 a 30 s"
     },
     {
-      "fala": "A rotina continua igual. O pior foi não ter descoberto antes. Se você também não larga o secador e o babyliss, entra no site da Korban e conhece o Perfect Use.",
-      "visual": "Falo perto da câmera, com o frasco ao lado do rosto, sorrindo.",
-      "tela": "korbanpro.com.br",
-      "tempo": "30 a 40 s"
+      "fala": "Se você quer um cabelo saudável e com brilho, mesmo com secador todo dia, entra no site da Korban e conhece o Perfect Use.",
+      "visual": "Mostro o cabelo finalizado com o frasco na mão. No \"entra no site\", mostro o celular com a página do Perfect Use.",
+      "tempo": "30 a 38 s"
     }
   ],
   "naoPodeFaltar": [
-    "O frasco do Perfect Use à vista desde o primeiro segundo, com o rótulo legível",
     "O nome falado: Perfect Use, da Korban",
     "Proteção térmica e tratamento, com rosa mosqueta e ácido hialurônico",
-    "Teste real em metade do cabelo, com o mesmo secador nos dois lados",
-    "Convite para conhecer o Perfect Use no site da Korban"
+    "O resultado mostrado no cabelo, sem filtro",
+    "O convite para conhecer o Perfect Use no site da Korban"
   ],
   "gravacao": [
-    "Celular na vertical e luz natural, a mesma nas duas metades do cabelo",
-    "Cabelo dividido ao meio com presilha, e o produto aplicado só de um lado",
-    "Antes e depois sem filtro nem retoque no cabelo",
+    "Celular na vertical, luz natural e bancada clara",
     "Frasco de frente, sem reflexo e sem espelhar na câmera frontal",
-    "Legendas brancas, sem nada no topo, na base e na lateral direita da tela"
+    "Cabelo sem filtro nem retoque na edição",
+    "A tela do site é uma gravação real, feita no celular",
+    "Nada importante no topo, na base e na lateral direita da tela"
   ]
 }
