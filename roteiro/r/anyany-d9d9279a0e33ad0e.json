@@ -1,0 +1,149 @@
+{
+  "marca": "Any Any",
+  "campanha": "Natal Any Any · Neste Natal, presenteie com conforto",
+  "titulo": "Ainda não comprei nenhum presente",
+  "objetivo": "Mostrar a Any Any como a solução de presente de Natal para a família inteira, com peças para cada pessoa e geração, valorizando o conforto e a qualidade e levando para o site e para as lojas.",
+  "formato": "Vídeo vertical · esquete com duas personagens · cerca de 49 s",
+  "creator": "Cris Dall' Accua",
+  "imagem": {
+    "tipo": "logo",
+    "src": "https://anyany.vtexassets.com/assets/vtex/assets-builder/anyany.store-theme/4.0.30/icons/header/logo-mobile-any-any___c9acda1cc888e5b3093ed9c2e5542d02.svg",
+    "alt": "Logo Any Any"
+  },
+  "gancho": "Eu ainda não comprei nenhum presente de Natal.",
+  "ganchos": [
+    "Eu ainda não comprei nenhum presente de Natal. (sentada ao lado da árvore, de frente para a câmera)",
+    "Eu ainda não comprei nenhum presente de Natal. (câmera no chão, debaixo da árvore vazia, com o texto \"embaixo da minha árvore esse ano:\")"
+  ],
+  "clima": {
+    "texto": "Sala aconchegante, árvore acesa e luz quente. Clima de casa e de conversa entre amigas, elegante e afetivo, sem cara de anúncio.",
+    "imagem": {
+      "src": "https://anyany.vtexassets.com/arquivos/ids/189121-800-auto",
+      "alt": "Pijama da Coleção Família Any Any",
+      "legenda": "Referência da marca para o tom natalino da coleção."
+    },
+    "itens": [
+      {
+        "nome": "Azul Any Any",
+        "cor": "#4D6189",
+        "texto": "A sacola e o logo da marca em cena"
+      },
+      {
+        "nome": "Vermelho Natal",
+        "cor": "#851D2C",
+        "texto": "Os detalhes da árvore e da decoração"
+      },
+      {
+        "nome": "Linho",
+        "cor": "#EFE9E1",
+        "texto": "Manta, sofá e luz quente de casa"
+      }
+    ]
+  },
+  "cenas": [
+    {
+      "fala": "Eu ainda não comprei nenhum presente de Natal.",
+      "visual": "Sentada no chão ao lado da árvore montada, sem nenhum presente embaixo. Estou distraída, lembro de repente: puxo o ar, arregalo os olhos e levo a mão à boca.",
+      "tela": "",
+      "tempo": "0 a 3 s"
+    },
+    {
+      "fala": "Amiga: Nenhum?",
+      "visual": "Minha amiga no sofá, de pijama Any Any, caneca na mão, tranquila.",
+      "tela": "",
+      "tempo": "3 a 4 s"
+    },
+    {
+      "fala": "Nenhum. Nem da mãe, nem do pai… eu não sei o que dar pra ninguém.",
+      "visual": "Conto nos dedos, aflita, e um nome aparece na tela a cada dedo.",
+      "tela": "Mãe · Pai · Vó · Vô · Irmão · Marido",
+      "tempo": "4 a 9 s"
+    },
+    {
+      "fala": "Amiga: Relaxa, esse ano eu resolvi dar conforto.",
+      "visual": "Por cima do meu ombro: minha amiga responde sem pressa.",
+      "tela": "",
+      "tempo": "9 a 12 s"
+    },
+    {
+      "fala": "Conforto?",
+      "visual": "Testa franzida, close no meu rosto.",
+      "tela": "",
+      "tempo": "12 a 13 s"
+    },
+    {
+      "fala": "Amiga: Pijama. A pessoa lembra de mim toda vez que usa, e usa todo dia.",
+      "visual": "Minha amiga abre os braços mostrando o próprio pijama Any Any.",
+      "tela": "Natal Any Any",
+      "tempo": "13 a 17 s"
+    },
+    {
+      "fala": "Até o pai?",
+      "visual": "Sobrancelha levantada, close no meu rosto.",
+      "tela": "",
+      "tempo": "17 a 19 s"
+    },
+    {
+      "fala": "Amiga: Tem feminino, masculino, pra cada pessoa da lista. Escolhi um por um no site da Any Any.",
+      "visual": "Celular na mão, rolando o site da Any Any de verdade: a categoria feminina e depois a masculina.",
+      "tela": "anyany.com.br",
+      "tempo": "19 a 24 s"
+    },
+    {
+      "fala": "Amiga: Pega, esse é seu.",
+      "visual": "Minha amiga joga a sacola Any Any, eu pego no ar e a sacola cobre a lente.",
+      "tela": "",
+      "tempo": "24 a 26 s"
+    },
+    {
+      "fala": "Gente… é macio mesmo.",
+      "visual": "No corte seguinte já estou vestida com o pijama, no mesmo sofá. Close da minha mão passando no tecido da manga.",
+      "tela": "",
+      "tempo": "26 a 28 s"
+    },
+    {
+      "fala": "É ultramacio, daqueles que você não quer tirar.",
+      "visual": "Puxo a manta, pego a caneca e me acomodo no sofá. Close do detalhe da estampa e do acabamento.",
+      "tela": "",
+      "tempo": "28 a 31 s"
+    },
+    {
+      "fala": "E não sou só eu: uma cliente comentou no perfil da marca que usou a camisola na gestação, na amamentação e tem até hoje.",
+      "visual": "Celular de cima, apoiado na manta, mostrando o comentário real da cliente. Depois, sorrio para a câmera.",
+      "tela": "print do comentário · desde 1994",
+      "tempo": "31 a 38 s"
+    },
+    {
+      "fala": "E eu achando que ia ter que encarar o shopping.",
+      "visual": "Me jogo deitada no sofá, rindo.",
+      "tela": "",
+      "tempo": "38 a 42 s"
+    },
+    {
+      "fala": "Escolhe o presente de cada um com carinho, no site ou nas lojas da Any Any. E você, já comprou os seus?",
+      "visual": "Sacola Any Any perto da lente, meu rosto atrás. Termino olhando para a câmera.",
+      "tela": "Presentes que acolhem. Conforto que permanece. · @anyanyoficial",
+      "tempo": "42 a 49 s"
+    }
+  ],
+  "naoPodeFaltar": [
+    "Nome da marca falado: Any Any",
+    "Identificação da campanha de Natal",
+    "Apresentação dos produtos, com peças femininas e masculinas",
+    "Marcação do perfil @anyanyoficial",
+    "Identificação publicitária (#publi)",
+    "Variedade de pessoas e gerações presenteadas",
+    "Conforto, qualidade e bem-estar das peças",
+    "Chamada final para o site e as lojas",
+    "Mensagem final: Presentes que acolhem. Conforto que permanece.",
+    "Sem preços, descontos ou condições comerciais"
+  ],
+  "gravacao": [
+    "Sala com árvore de Natal acesa e luz quente",
+    "Eu começo de roupa de casa e, depois da virada, já estou vestida com o pijama Any Any",
+    "A amiga aparece de pijama Any Any até a entrega da sacola",
+    "Closes do tecido, da estampa e do acabamento",
+    "Tela do site gravada de verdade no celular",
+    "Sem espelho e sem provador: a peça aparece em uso, no sofá"
+  ]
+}
