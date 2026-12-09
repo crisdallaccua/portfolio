@@ -2,8 +2,8 @@
   "marca": "Any Any",
   "campanha": "Natal Any Any · Neste Natal, presenteie com conforto",
   "titulo": "Ainda não comprei nenhum presente",
-  "objetivo": "Mostrar a Any Any como a solução de presente de Natal para a família inteira, com peças para cada pessoa e geração, valorizando o conforto e a qualidade e levando para o site e para as lojas.",
-  "formato": "Vídeo vertical · esquete com duas personagens · cerca de 49 s",
+  "objetivo": "Mostrar a Any Any como o lugar onde dá para resolver os presentes de Natal da família inteira, com peças para cada pessoa e geração, valorizando o conforto e a qualidade e levando para o site e para as lojas.",
+  "formato": "Vídeo vertical · esquete de gêmeas (duas personagens feitas por mim) · cerca de 51 s",
   "creator": "Cris Dall' Accua",
   "imagem": {
     "tipo": "logo",
@@ -11,12 +11,8 @@
     "alt": "Logo Any Any"
   },
   "gancho": "Eu ainda não comprei nenhum presente de Natal.",
-  "ganchos": [
-    "Eu ainda não comprei nenhum presente de Natal. (sentada ao lado da árvore, de frente para a câmera)",
-    "Eu ainda não comprei nenhum presente de Natal. (câmera no chão, debaixo da árvore vazia, com o texto \"embaixo da minha árvore esse ano:\")"
-  ],
   "clima": {
-    "texto": "Sala aconchegante, árvore acesa e luz quente. Clima de casa e de conversa entre amigas, elegante e afetivo, sem cara de anúncio.",
+    "texto": "Sala aconchegante, árvore acesa e luz quente. Duas gêmeas conversando frente a frente: uma aflita, a outra tranquila. Clima de casa, elegante e afetivo, sem cara de anúncio.",
     "imagem": {
       "src": "https://anyany.vtexassets.com/arquivos/ids/189121-800-auto",
       "alt": "Pijama da Coleção Família Any Any",
@@ -43,13 +39,13 @@
   "cenas": [
     {
       "fala": "Eu ainda não comprei nenhum presente de Natal.",
-      "visual": "Sentada no chão ao lado da árvore montada, sem nenhum presente embaixo. Estou distraída, lembro de repente: puxo o ar, arregalo os olhos e levo a mão à boca.",
+      "visual": "Sentada no chão ao lado da árvore, sem nenhum presente embaixo. Distraída, puxo o ar de repente, arregalo os olhos e levo a mão à boca.",
       "tela": "",
       "tempo": "0 a 3 s"
     },
     {
-      "fala": "Amiga: Nenhum?",
-      "visual": "Minha amiga no sofá, de pijama Any Any, caneca na mão, tranquila.",
+      "fala": "Gêmea: Nenhum?",
+      "visual": "Minha gêmea, do outro lado, me olhando de sobrancelha levantada.",
       "tela": "",
       "tempo": "3 a 4 s"
     },
@@ -60,70 +56,82 @@
       "tempo": "4 a 9 s"
     },
     {
-      "fala": "Amiga: Relaxa, esse ano eu resolvi dar conforto.",
-      "visual": "Por cima do meu ombro: minha amiga responde sem pressa.",
+      "fala": "Gêmea: Relaxa. Eu resolvi a minha lista inteira num lugar só.",
+      "visual": "Por cima do meu ombro: minha gêmea, tranquila.",
       "tela": "",
-      "tempo": "9 a 12 s"
+      "tempo": "9 a 13 s"
     },
     {
-      "fala": "Conforto?",
-      "visual": "Testa franzida, close no meu rosto.",
+      "fala": "Onde?",
+      "visual": "Close no meu rosto, curiosa.",
       "tela": "",
-      "tempo": "12 a 13 s"
+      "tempo": "13 a 14 s"
     },
     {
-      "fala": "Amiga: Pijama. A pessoa lembra de mim toda vez que usa, e usa todo dia.",
-      "visual": "Minha amiga abre os braços mostrando o próprio pijama Any Any.",
+      "fala": "Gêmea: Na Any Any. Esse ano é conforto: pijama pra cada um.",
+      "visual": "Minha gêmea ergue a sacola Any Any, sorrindo.",
       "tela": "Natal Any Any",
-      "tempo": "13 a 17 s"
+      "tempo": "14 a 17 s"
+    },
+    {
+      "fala": "Gêmea: A pessoa lembra de você toda vez que usa, e usa todo dia.",
+      "visual": "Close da sacola na mão dela, com o logo visível.",
+      "tela": "",
+      "tempo": "17 a 21 s"
     },
     {
       "fala": "Até o pai?",
-      "visual": "Sobrancelha levantada, close no meu rosto.",
+      "visual": "Close no meu rosto, sobrancelha levantada.",
       "tela": "",
-      "tempo": "17 a 19 s"
+      "tempo": "21 a 23 s"
     },
     {
-      "fala": "Amiga: Tem feminino, masculino, pra cada pessoa da lista. Escolhi um por um no site da Any Any.",
+      "fala": "Gêmea: Tem feminino, masculino, pra cada pessoa da lista. Escolhi um por um no site.",
       "visual": "Celular na mão, rolando o site da Any Any de verdade: a categoria feminina e depois a masculina.",
       "tela": "anyany.com.br",
-      "tempo": "19 a 24 s"
+      "tempo": "23 a 28 s"
     },
     {
-      "fala": "Amiga: Pega, esse é seu.",
-      "visual": "Minha amiga joga a sacola Any Any, eu pego no ar e a sacola cobre a lente.",
+      "fala": "Gêmea: Pega, esse é seu.",
+      "visual": "Minha gêmea me joga a sacola, eu pego no ar e a sacola cobre a lente.",
       "tela": "",
-      "tempo": "24 a 26 s"
+      "tempo": "28 a 29 s"
     },
     {
       "fala": "Gente… é macio mesmo.",
-      "visual": "No corte seguinte já estou vestida com o pijama, no mesmo sofá. Close da minha mão passando no tecido da manga.",
+      "visual": "No corte seguinte já estou vestida com o pijama, no sofá. Close da minha mão passando no tecido da manga.",
       "tela": "",
-      "tempo": "26 a 28 s"
+      "tempo": "29 a 31 s"
     },
     {
       "fala": "É ultramacio, daqueles que você não quer tirar.",
-      "visual": "Puxo a manta, pego a caneca e me acomodo no sofá. Close do detalhe da estampa e do acabamento.",
+      "visual": "Puxo a manta e pego a caneca. Close do detalhe da estampa e do acabamento.",
       "tela": "",
-      "tempo": "28 a 31 s"
+      "tempo": "31 a 34 s"
     },
     {
-      "fala": "E não sou só eu: uma cliente comentou no perfil da marca que usou a camisola na gestação, na amamentação e tem até hoje.",
-      "visual": "Celular de cima, apoiado na manta, mostrando o comentário real da cliente. Depois, sorrio para a câmera.",
-      "tela": "print do comentário · desde 1994",
-      "tempo": "31 a 38 s"
+      "fala": "E não sou só eu que acho.",
+      "visual": "Aponto para o lado e o print do comentário real de uma cliente aparece na tela por uns 3 segundos.",
+      "tela": "Print do comentário: \"Eu adoro, usei na gestação, na amamentação e tenho até hoje camisolas!\" · desde 1994",
+      "tempo": "34 a 39 s"
     },
     {
-      "fala": "E eu achando que ia ter que encarar o shopping.",
-      "visual": "Me jogo deitada no sofá, rindo.",
-      "tela": "",
-      "tempo": "38 a 42 s"
+      "fala": "Nada de shopping: resolvi a lista inteira pelo site da Any Any, daqui do sofá.",
+      "visual": "No sofá, rolando o site no celular. Corte: a sacola Any Any embaixo da árvore do começo.",
+      "tela": "Mãe ✓ · Pai ✓ · Vó ✓ · Vô ✓ · Irmão ✓ · Marido ✓",
+      "tempo": "39 a 44 s"
     },
     {
-      "fala": "Escolhe o presente de cada um com carinho, no site ou nas lojas da Any Any. E você, já comprou os seus?",
-      "visual": "Sacola Any Any perto da lente, meu rosto atrás. Termino olhando para a câmera.",
-      "tela": "Presentes que acolhem. Conforto que permanece. · @anyanyoficial",
-      "tempo": "42 a 49 s"
+      "fala": "Escolhe o presente de cada um com carinho, no site ou nas lojas da Any Any.",
+      "visual": "A sacola perto da lente, meu rosto desfocado atrás.",
+      "tela": "Presentes que acolhem. Conforto que permanece.",
+      "tempo": "44 a 49 s"
+    },
+    {
+      "fala": "E você, já comprou os seus?",
+      "visual": "Frontal perto, olhando para a câmera.",
+      "tela": "@anyanyoficial",
+      "tempo": "49 a 51 s"
     }
   ],
   "naoPodeFaltar": [
@@ -139,11 +147,13 @@
     "Sem preços, descontos ou condições comerciais"
   ],
   "gravacao": [
-    "Sala com árvore de Natal acesa e luz quente",
-    "Eu começo de roupa de casa e, depois da virada, já estou vestida com o pijama Any Any",
-    "A amiga aparece de pijama Any Any até a entrega da sacola",
+    "Esquete de gêmeas: eu faço as duas personagens. Eu, aflita, de roupa de casa e cabelo preso; minha gêmea, tranquila, com outra roupa e cabelo solto",
+    "As falas das duas são gravadas no mesmo lugar, perto da árvore, com a câmera trocando de lado e cada uma olhando para onde a outra estaria",
+    "Um pijama Any Any só: ele aparece primeiro na sacola e depois em uso, comigo vestida no sofá",
     "Closes do tecido, da estampa e do acabamento",
     "Tela do site gravada de verdade no celular",
+    "Print do comentário real de uma cliente, publicado em post em parceria com a @anyanyoficial",
+    "A árvore do começo e a do final gravadas do mesmo ângulo",
     "Sem espelho e sem provador: a peça aparece em uso, no sofá"
   ]
 }
